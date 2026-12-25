@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inshal Azeem — Data Scientist | ML, Computer Vision &amp; GenAI</title>
+  <meta
+    name="description"
+    content="Portfolio of Inshal Azeem, Data Scientist specializing in Machine Learning, Computer Vision (YOLOv8, OCR), Generative AI RAG pipelines (ChromaDB), and full-stack FastAPI/Streamlit applications."
+  />
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+
+  <!-- Prevent theme flash before paint -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("ds-portfolio-theme");
+        var prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
+        if (saved === "dark" || (!saved && prefersDark)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <!-- Typography: Syne (Display), IBM Plex Sans (Body), JetBrains Mono (Telemetry) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          fontFamily: {
+            display: ["Syne", "system-ui", "sans-serif"],
+            sans: ["IBM Plex Sans", "system-ui", "sans-serif"],
+            mono: ["JetBrains Mono", "ui-monospace", "monospace"],
+          },
+        },
+      },
+    };
+  </script>
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body class="min-h-dvh bg-analytical-grid antialiased">
+  <!-- Top Scroll Progress Ribbon -->
+  <div id="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Skip Link -->
+  <a
+    href="#main-content"
+    class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-50 focus:px-4 focus:py-2.5 focus:rounded-lg btn-olive-primary focus:font-medium focus:shadow-lg"
+  >
+    Skip to main content
+  </a>
+
+  <!-- Floating Navigation Header -->
+  <header class="fixed top-4 left-4 right-4 z-50">
+    <nav
+      aria-label="Primary Navigation"
+      class="nav-glass max-w-6xl mx-auto rounded-2xl px-4 sm:px-6 h-16 flex items-center justify-between gap-4"
+    >
+      <a
+        href="#hero"
+        class="flex items-center gap-2.5 sm:gap-3 min-w-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 rounded-lg py-1 pr-2"
+      >
+        <span
+          id="nav-initials"
+          class="size-9 rounded-xl brand-monogram font-display font-extrabold text-sm flex items-center justify-center shrink-0"
+        >
+          IA
+        </span>
+        <span class="flex flex-col leading-tight min-w-0">
+          <span id="nav-name" class="font-display font-bold text-sm sm:text-base text-ink truncate">Inshal Azeem</span>
+          <span class="text-[11px] text-muted-ink hidden sm:inline font-mono-num">DATA SCIENCE // CV &amp; GENAI</span>
+        </span>
+      </a>
+
+      <!-- Desktop Nav -->
+      <div class="hidden md:flex items-center gap-1 lg:gap-2 text-xs lg:text-sm font-medium">
+        <a href="#architecture" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Workflow</a>
+        <a href="#projects" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Projects</a>
+        <a href="#lab" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">CV Lab</a>
+        <a href="#skills" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Skills</a>
+        <a href="#experience" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Experience</a>
+        <a href="#credentials" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Credentials</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button
+          id="nav-game-btn"
+          type="button"
+          title="Play IA-01 Asteroid Defense"
+          aria-label="Play IA-01 Asteroid Defense mini-game"
+          class="size-11 rounded-xl surface-subtle surface-subtle-hover flex items-center justify-center text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600 relative group"
+        >
+          <svg class="size-5 text-accent group-hover:scale-110 transition-transform" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="5.5" r="2.5"></circle>
+            <path d="M12 8v6"></path>
+            <rect x="4" y="14" width="16" height="6" rx="2"></rect>
+            <path d="M8 14v-1"></path>
+            <circle cx="16.5" cy="17" r="0.8" fill="currentColor"></circle>
+          </svg>
+        </button>
+
+        <button
+          id="theme-toggle"
+          type="button"
+          aria-label="Toggle light and dark olive canvas"
+          class="size-11 rounded-xl surface-subtle surface-subtle-hover flex items-center justify-center text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+        >
+          <svg id="icon-sun" class="size-5 hidden dark:block" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+          <svg id="icon-moon" class="size-5 block dark:hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+        </button>
+
+        <a
+          href="#contact"
+          class="hidden sm:inline-flex items-center gap-2 min-h-[44px] px-4 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+        >
+          <span>Contact</span>
+          <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M7 17 17 7M7 7h10v10"></path>
+          </svg>
+        </a>
+
+        <button
+          id="mobile-menu-btn"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-menu"
+          aria-label="Open navigation menu"
+          class="md:hidden size-11 rounded-xl surface-subtle surface-subtle-hover flex items-center justify-center text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+        >
+          <svg id="icon-menu" class="size-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="4" x2="20" y1="6" y2="6"></line>
+            <line x1="4" x2="20" y1="12" y2="12"></line>
+            <line x1="4" x2="20" y1="18" y2="18"></line>
+          </svg>
+          <svg id="icon-close" class="size-5 hidden" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </nav>
+
+    <!-- Mobile Drawer -->
+    <div
+      id="mobile-menu"
+      class="hidden md:hidden max-w-6xl mx-auto mt-2 nav-glass rounded-2xl p-3 max-h-[75dvh] overflow-y-auto space-y-1"
+    >
+      <a href="#architecture" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
+        <span>ML Workflow</span><span class="font-mono-num text-xs text-muted-ink">01</span>
+      </a>
+      <a href="#projects" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
+        <span>Projects</span><span class="font-mono-num text-xs text-muted-ink">02</span>
+      </a>
+      <a href="#lab" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
+        <span>CV Confidence Lab</span><span class="font-mono-num text-xs text-muted-ink">03</span>
+      </a>
+      <a href="#skills" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
+        <span>Technical Skills</span><span class="font-mono-num text-xs text-muted-ink">04</span>
+      </a>
+      <a href="#experience" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
+        <span>Experience &amp; Education</span><span class="font-mono-num text-xs text-muted-ink">05</span>
+      </a>
+      <a href="#credentials" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
+        <span>Certifications &amp; Languages</span><span class="font-mono-num text-xs text-muted-ink">06</span>
+      </a>
+      <a href="#contact" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-semibold text-signal">
+        <span>Contact</span><span class="font-mono-num text-xs text-signal">07</span>
+      </a>
+      <div class="pt-2 border-t olive-rule">
+        <a
+          href="./Inshal_azeem_resume_2026.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl btn-olive-primary text-sm font-semibold"
+        >
+          <span>View Resume PDF</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Desktop Floating Scroll Telemetry Spine -->
+  <aside
+    aria-label="Section Scroll Telemetry"
+    class="hidden 2xl:flex fixed right-6 top-1/2 -translate-y-1/2 z-40 flex-col items-end gap-3"
+  >
+    <a href="#hero" data-rail="hero" class="telemetry-rail-item is-active group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">00 // Profile</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+    <a href="#architecture" data-rail="architecture" class="telemetry-rail-item group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">01 // Workflow</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+    <a href="#projects" data-rail="projects" class="telemetry-rail-item group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">02 // Projects</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+    <a href="#lab" data-rail="lab" class="telemetry-rail-item group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">03 // CV Lab</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+    <a href="#skills" data-rail="skills" class="telemetry-rail-item group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">04 // Skills</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+    <a href="#experience" data-rail="experience" class="telemetry-rail-item group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">05 // Career</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+    <a href="#credentials" data-rail="credentials" class="telemetry-rail-item group flex items-center gap-2.5 cursor-pointer">
+      <span class="telemetry-rail-label font-mono-num text-[10px] uppercase tracking-widest text-muted-ink opacity-60 group-hover:opacity-100 transition-opacity">06 // Creds</span>
+      <span class="telemetry-rail-dot"></span>
+    </a>
+  </aside>
+
+  <main id="main-content" class="pt-24 sm:pt-28 pb-28 md:pb-16">
+    <!-- ==================== EDITORIAL HERO + INTERACTIVE LOSS SURFACE ==================== -->
+    <section id="hero" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 sm:pt-6 pb-12 sm:pb-14">
+      <!-- 3D Waving Welcome Bot Stage -->
+      <div
+        id="welcome-bot-card"
+        data-reveal="scale"
+        style="--reveal-delay: 20ms"
+        class="mb-7 sm:mb-8 surface-card spotlight-card rounded-2xl p-4 sm:p-5 lg:p-6 overflow-hidden"
+      >
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 lg:gap-7 items-center">
+          <!-- Left: Interactive 3D WebGL Bot Stage -->
+          <div class="md:col-span-5 lg:col-span-4">
+            <div
+              id="welcome-bot-stage"
+              class="bot-stage relative h-[225px] sm:h-[245px] w-full rounded-xl surface-subtle overflow-hidden select-none cursor-grab active:cursor-grabbing"
+              role="img"
+              aria-label="Interactive 3D robot waving hello and welcoming you to Inshal Azeem's portfolio. Drag to rotate or click to wave again."
+            >
+              <canvas id="welcome-bot-canvas" class="w-full h-full block"></canvas>
+
+              <div class="absolute bottom-2.5 left-2.5 right-2.5 flex items-center justify-between gap-2 pointer-events-none">
+                <span class="px-2 py-0.5 rounded-md bg-black/55 backdrop-blur-sm border border-white/10 text-[10px] font-mono-num text-secondary-ink">
+                  Drag to orbit · Tap to wave
+                </span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Speech Bubble & Controls -->
+          <div class="md:col-span-7 lg:col-span-8 flex flex-col justify-center gap-4">
+            <div class="bot-speech-bubble surface-subtle rounded-2xl p-4 sm:p-5 lg:p-6 relative">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+                <span class="font-mono-num text-[11px] uppercase tracking-widest text-signal font-semibold">
+                  Greeting Protocol // Active
+                </span>
+                <span id="bot-waveform" class="bot-waveform is-speaking" aria-hidden="true">
+                  <span></span><span></span><span></span><span></span><span></span>
+                </span>
+              </div>
+
+              <p
+                id="bot-greeting-text"
+                class="font-display text-xl sm:text-2xl lg:text-[1.75rem] font-bold leading-snug text-ink"
+                aria-live="polite"
+              >
+                &ldquo;<span id="bot-typed-output">Hello there, welcome to my portfolio!</span><span id="bot-typed-caret" class="bot-caret" aria-hidden="true"></span>&rdquo;
+              </p>
+
+              <p class="text-xs sm:text-sm text-muted-ink mt-2.5 leading-relaxed">
+                I&rsquo;m Inshal&rsquo;s interactive 3D ML companion. Move your cursor to catch my attention, drag to inspect me in 3D, or explore the Applied ML, Computer Vision, and GenAI work below.
+              </p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2.5">
+              <button
+                id="bot-wave-btn"
+                type="button"
+                class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl btn-olive-primary font-semibold text-xs sm:text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <svg class="size-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+                  <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
+                  <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+                  <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+                </svg>
+                <span>Wave Again</span>
+              </button>
+
+              <button
+                id="bot-speak-btn"
+                type="button"
+                class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl surface-subtle surface-subtle-hover text-secondary-ink font-medium text-xs sm:text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <svg class="size-4 text-accent shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                  <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                  <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                </svg>
+                <span id="bot-speak-label">Hear Greeting</span>
+              </button>
+
+              <button
+                id="bot-game-btn"
+                type="button"
+                class="inline-flex items-center gap-2 min-h-[40px] px-4 py-2 rounded-xl surface-subtle surface-subtle-hover text-ink font-semibold text-xs sm:text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <svg class="size-4 text-signal shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="5.5" r="2.5"></circle>
+                  <path d="M12 8v6"></path>
+                  <rect x="4" y="14" width="16" height="6" rx="2"></rect>
+                  <path d="M8 14v-1"></path>
+                  <circle cx="16.5" cy="17" r="0.8" fill="currentColor"></circle>
+                </svg>
+                <span>Play Space Game</span>
+              </button>
+
+              <a
+                href="#projects"
+                class="inline-flex items-center gap-1.5 min-h-[40px] px-3.5 py-2 rounded-xl surface-subtle surface-subtle-hover text-xs sm:text-sm font-mono-num text-muted-ink hover:text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <span>Jump to Projects</span>
+                <svg class="size-3.5 shrink-0" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 5v14M5 12l7 7 7-7"></path>
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
+        <!-- Left: Editorial Profile -->
+        <div class="lg:col-span-7 flex flex-col justify-between gap-8">
+          <div class="space-y-6">
+            <div class="flex flex-wrap items-center gap-3" data-reveal="clip" style="--reveal-delay: 40ms">
+              <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full surface-subtle text-xs font-mono-num text-secondary-ink">
+                <span class="size-2 rounded-full bg-emerald-400 status-dot shrink-0" aria-hidden="true"></span>
+                <span id="hero-availability">Seeking Entry-Level Data Scientist &amp; Applied ML Roles</span>
+              </span>
+              <span class="badge-signal px-2.5 py-1 rounded-full text-[11px] font-mono-num font-semibold">
+                CV · OCR · RAG
+              </span>
+            </div>
+
+            <div class="space-y-4">
+              <p id="hero-role" data-reveal="clip" style="--reveal-delay: 110ms" class="font-mono-num text-xs sm:text-sm uppercase tracking-widest text-signal font-semibold">
+                Data Scientist | Machine Learning, Computer Vision &amp; GenAI
+              </p>
+              <h1 id="hero-headline" data-reveal="clip" style="--reveal-delay: 180ms" class="font-display text-[1.95rem] sm:text-5xl lg:text-[3.35rem] font-extrabold leading-[1.1] sm:leading-[1.04] text-ink">
+                Applied ML across Computer Vision, OCR optimization, and RAG pipelines.
+              </h1>
+              <p id="hero-subheadline" data-reveal style="--reveal-delay: 250ms" class="text-base sm:text-lg text-muted-ink max-w-2xl leading-relaxed">
+                Detail-oriented Data Scientist with hands-on internship experience at AiSPRY in computer vision, railway wagon OCR optimization, and full-stack AI applications using Python, YOLOv8, Scikit-Learn, ChromaDB, FastAPI, and MySQL.
+              </p>
+            </div>
+
+            <div data-reveal style="--reveal-delay: 320ms" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 pt-1">
+              <a
+                href="#projects"
+                class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 py-2.5 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <span>Explore Key Projects</span>
+                <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </a>
+
+              <a
+                id="hero-resume-btn"
+                href="./Inshal_azeem_resume_2026.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl surface-card surface-card-interactive text-ink font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <svg class="size-4 text-accent shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"></path>
+                  <path d="M14 2v6h6"></path>
+                  <path d="M12 18v-6"></path>
+                  <path d="m9 15 3 3 3-3"></path>
+                </svg>
+                <span>Resume PDF</span>
+              </a>
+
+              <button
+                id="copy-email-hero"
+                type="button"
+                class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 py-2.5 rounded-xl surface-subtle surface-subtle-hover text-secondary-ink text-sm font-medium cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <svg class="size-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect>
+                  <path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path>
+                </svg>
+                <span id="copy-email-hero-label">Copy Email</span>
+              </button>
+            </div>
+          </div>
+
+          <div id="hero-socials" data-reveal style="--reveal-delay: 380ms" class="flex flex-wrap items-center gap-2.5">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+
+        <!-- Right: Interactive Gradient Descent Loss Surface + YOLOv8 Telemetry Specimen -->
+        <div class="lg:col-span-5" data-reveal="scale" style="--reveal-delay: 200ms">
+          <div class="surface-card spotlight-card rounded-2xl p-5 sm:p-6 h-full flex flex-col justify-between gap-4">
+            <div class="flex items-start justify-between gap-3">
+              <div>
+                <p class="text-[11px] font-mono-num uppercase tracking-wider text-muted-ink">Interactive Optimization Manifold</p>
+                <h2 class="font-display text-base sm:text-lg font-bold text-ink mt-0.5">
+                  Tap or Click Surface for Gradient Descent
+                </h2>
+              </div>
+              <button
+                id="reset-optimizer-btn"
+                type="button"
+                class="min-h-[38px] px-3 py-1.5 rounded-lg surface-subtle surface-subtle-hover font-mono-num text-[11px] text-secondary-ink cursor-pointer shrink-0"
+              >
+                Re-seed w₀
+              </button>
+            </div>
+
+            <div class="relative surface-subtle rounded-xl overflow-hidden">
+              <canvas
+                id="loss-surface-canvas"
+                width="420"
+                height="245"
+                class="w-full h-auto block cursor-crosshair"
+                aria-label="Interactive 2D optimization loss contour plot. Click anywhere to run Adam vs SGD momentum descent."
+              ></canvas>
+              <div class="absolute bottom-2.5 left-3 right-3 flex items-center justify-between text-[10px] font-mono-num pointer-events-none">
+                <span id="opt-telemetry-adam" class="px-2 py-0.5 rounded surface-card text-accent font-semibold">
+                  Adam L(w): 0.042 · step 38
+                </span>
+                <span id="opt-telemetry-sgd" class="px-2 py-0.5 rounded surface-card text-signal font-semibold">
+                  SGD+Mom: 0.118
+                </span>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-center pt-1">
+              <div class="sm:col-span-7 surface-subtle rounded-xl p-3">
+                <div class="flex items-center justify-between text-[10px] font-mono-num text-muted-ink mb-1">
+                  <span id="telemetry-model-name" class="text-ink font-semibold truncate">yolov8_switchgear_24cls</span>
+                  <span id="roc-hover-readout" class="text-accent">95% mAP</span>
+                </div>
+                <div id="hero-roc-container" class="w-full"></div>
+              </div>
+              <div class="sm:col-span-5 grid grid-cols-3 sm:grid-cols-1 gap-2">
+                <div class="surface-subtle rounded-xl px-2.5 sm:px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5">
+                  <span id="telemetry-m1-label" class="text-[10px] font-mono-num text-muted-ink">mAP@0.50</span>
+                  <span id="telemetry-m1-val" class="font-mono-num text-sm font-bold text-ink">95%</span>
+                </div>
+                <div class="surface-subtle rounded-xl px-2.5 sm:px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5">
+                  <span id="telemetry-m2-label" class="text-[10px] font-mono-num text-muted-ink">CLASSES</span>
+                  <span id="telemetry-m2-val" class="font-mono-num text-sm font-bold text-emerald-accent">24</span>
+                </div>
+                <div class="surface-subtle rounded-xl px-2.5 sm:px-3 py-2 flex flex-col sm:flex-row sm:items-center justify-between gap-0.5">
+                  <span id="telemetry-m3-label" class="text-[10px] font-mono-num text-muted-ink">SAVINGS</span>
+                  <span id="telemetry-m3-val" class="font-mono-num text-sm font-bold text-signal">&gt;10%</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Kinetic Telemetry Marquee -->
+      <div class="mt-10 marquee-wrap overflow-hidden rounded-xl surface-subtle py-2.5" aria-label="Resume highlights marquee">
+        <div id="metrics-marquee" class="marquee-track font-mono-num text-xs font-medium text-secondary-ink">
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <!-- Verified Resume Metrics Bento with Scroll Count-Up -->
+      <div id="impact-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== SCROLL-CHOREOGRAPHED ML WORKFLOW ==================== -->
+    <section id="architecture" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 section-divider relative">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-5">
+          <div class="flex items-center gap-3">
+            <span class="scroll-parallax-num parallax-num-ink font-display text-4xl sm:text-6xl font-extrabold select-none shrink-0" data-parallax="18">01</span>
+            <div class="min-w-0">
+              <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">End-to-End Execution</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink leading-tight">From Raw Imagery &amp; Docs to Live Dashboards</h2>
+            </div>
+          </div>
+
+          <p class="text-sm sm:text-base text-muted-ink leading-relaxed">
+            Across railway wagon vision systems, industrial switchgear detection, and syllabus-grounded RAG platforms, I build complete pipelines from dataset auditing to role-based web deployment.
+          </p>
+
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between text-xs font-mono-num">
+              <span class="text-muted-ink">WORKFLOW TRACE PROGRESS</span>
+              <span id="pipeline-stage-badge" class="badge-accent px-2 py-0.5 rounded font-semibold">Stage 01 / 05</span>
+            </div>
+            <div class="h-2 rounded-full bar-track overflow-hidden">
+              <div id="pipeline-progress-fill" class="h-full bar-accent-fill transition-all duration-150" style="width: 20%"></div>
+            </div>
+            <p id="pipeline-active-caption" class="text-xs text-secondary-ink font-medium">
+              Dataset Annotation &amp; Auditing
+            </p>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 relative pl-8 sm:pl-12">
+          <svg
+            id="pipeline-svg-trace"
+            viewBox="0 0 24 800"
+            width="24"
+            height="800"
+            preserveAspectRatio="none"
+            class="absolute left-2 sm:left-4 top-4 bottom-4 w-6 h-[calc(100%-2rem)] pointer-events-none"
+            aria-hidden="true"
+          >
+            <line x1="12" y1="0" x2="12" y2="800" stroke="var(--border-strong)" stroke-width="2" stroke-dasharray="4 6" />
+            <line
+              id="pipeline-active-line"
+              x1="12"
+              y1="0"
+              x2="12"
+              y2="800"
+              stroke="var(--accent-signal)"
+              stroke-width="3"
+              stroke-linecap="round"
+              stroke-dasharray="800"
+              stroke-dashoffset="800"
+            />
+          </svg>
+
+          <div id="pipeline-stages-list" class="space-y-5">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== KEY PROJECTS & SYSTEMS ==================== -->
+    <section id="projects" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 section-divider">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10">
+        <div class="flex items-start gap-3 sm:gap-4 max-w-2xl" data-reveal>
+          <span class="scroll-parallax-num parallax-num-ink font-display text-4xl sm:text-6xl font-extrabold select-none leading-none shrink-0" data-parallax="-18">02</span>
+          <div class="space-y-2 min-w-0">
+            <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">Key Projects &amp; Internship Builds</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Applied AI, Computer Vision &amp; RAG Systems</h2>
+            <p class="text-sm sm:text-base text-muted-ink">
+              Inspect any project below for problem framing, architecture flow, stack details, and verified outcomes from my resume.
+            </p>
+          </div>
+        </div>
+
+        <div id="project-filters" role="group" aria-label="Filter projects by category" class="flex overflow-x-auto sm:flex-wrap no-scrollbar gap-2 pb-1 -mx-1 px-1" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== INTERACTIVE CV CONFIDENCE LAB ==================== -->
+    <section id="lab" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 section-divider">
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-8">
+        <div class="flex items-start gap-3 sm:gap-4 max-w-2xl" data-reveal>
+          <span class="scroll-parallax-num parallax-num-ink font-display text-4xl sm:text-6xl font-extrabold select-none leading-none shrink-0" data-parallax="16">03</span>
+          <div class="space-y-2 min-w-0">
+            <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">Interactive Decision Simulator</p>
+            <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">CV Confidence Threshold &amp; Inspection Explorer</h2>
+            <p class="text-sm sm:text-base text-muted-ink">
+              Illustrative simulation demonstrating how confidence cutoffs trade off false-positive inspection overhead against missed detections in industrial vision workflows.
+            </p>
+          </div>
+        </div>
+
+        <div id="lab-scenarios" role="group" aria-label="Select CV scenario" class="flex overflow-x-auto sm:flex-wrap no-scrollbar gap-2 pb-1 -mx-1 px-1" data-reveal>
+          <!-- Populated by app.js -->
+        </div>
+      </div>
+
+      <div class="surface-card spotlight-card rounded-2xl p-5 sm:p-7 space-y-6" data-reveal="scale">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center pb-6 border-b olive-rule">
+          <div class="lg:col-span-6 space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <h3 id="lab-scenario-title" class="font-display text-lg sm:text-xl font-bold text-ink"></h3>
+              <span id="lab-scenario-auc" class="badge-accent px-2.5 py-0.5 rounded-full text-xs font-mono-num font-semibold"></span>
+            </div>
+            <p id="lab-scenario-subtitle" class="text-xs font-mono-num text-muted-ink"></p>
+            <p id="lab-scenario-desc" class="text-sm text-muted-ink pt-1"></p>
+          </div>
+
+          <div class="lg:col-span-6 surface-subtle rounded-xl p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <label for="threshold-slider" class="text-sm font-semibold text-ink">
+                Confidence Cutoff (P &ge; <span id="threshold-value-label" class="font-mono-num text-accent">0.50</span>)
+              </label>
+              <button
+                id="btn-optimal-threshold"
+                type="button"
+                class="min-h-[44px] sm:min-h-[36px] px-3.5 py-1.5 rounded-lg badge-signal text-xs font-semibold hover:opacity-90 transition-opacity cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-600"
+              >
+                Snap to Max Net Value
+              </button>
+            </div>
+            <div class="flex items-center gap-2.5">
+              <button
+                id="btn-thresh-dec"
+                type="button"
+                aria-label="Decrease confidence threshold by 0.05"
+                class="size-11 rounded-xl surface-card surface-subtle-hover flex items-center justify-center font-mono-num text-base font-bold text-ink shrink-0 cursor-pointer"
+              >
+                &minus;
+              </button>
+              <input
+                id="threshold-slider"
+                type="range"
+                min="0.10"
+                max="0.90"
+                step="0.05"
+                value="0.50"
+                class="ds-slider flex-1"
+                aria-describedby="threshold-help"
+              />
+              <button
+                id="btn-thresh-inc"
+                type="button"
+                aria-label="Increase confidence threshold by 0.05"
+                class="size-11 rounded-xl surface-card surface-subtle-hover flex items-center justify-center font-mono-num text-base font-bold text-ink shrink-0 cursor-pointer"
+              >
+                +
+              </button>
+            </div>
+            <div id="threshold-help" class="flex justify-between text-[11px] font-mono-num text-muted-ink">
+              <span>0.10 (Max Recall)</span>
+              <span>0.50 (Default)</span>
+              <span>0.90 (High Precision)</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+          <div class="surface-subtle rounded-xl p-3.5 sm:p-4">
+            <div class="text-xs text-muted-ink font-medium">Simulated Net Value</div>
+            <div id="lab-kpi-net" class="font-mono-num text-xl sm:text-2xl font-bold text-emerald-accent mt-1">+$0</div>
+            <div id="lab-kpi-optimal-note" class="text-[11px] text-muted-ink mt-1 font-mono-num"></div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3.5 sm:p-4">
+            <div class="text-xs text-muted-ink font-medium">Precision</div>
+            <div id="lab-kpi-precision" class="font-mono-num text-xl sm:text-2xl font-bold text-ink mt-1">0.0%</div>
+            <div class="text-[11px] text-muted-ink mt-1">TP / (TP + FP)</div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3.5 sm:p-4">
+            <div class="text-xs text-muted-ink font-medium">Recall (Sensitivity)</div>
+            <div id="lab-kpi-recall" class="font-mono-num text-xl sm:text-2xl font-bold text-ink mt-1">0.0%</div>
+            <div class="text-[11px] text-muted-ink mt-1">TP / (TP + FN)</div>
+          </div>
+          <div class="surface-subtle rounded-xl p-3.5 sm:p-4">
+            <div class="text-xs text-muted-ink font-medium">F1-Score &amp; Flagged</div>
+            <div id="lab-kpi-f1" class="font-mono-num text-xl sm:text-2xl font-bold text-accent mt-1">0.000</div>
+            <div id="lab-kpi-flagged" class="text-[11px] text-muted-ink mt-1 font-mono-num"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div class="lg:col-span-7 surface-subtle rounded-xl p-4 sm:p-5 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <h4 class="text-sm font-semibold text-ink">Simulated Net Value ($) vs. Confidence Cutoff</h4>
+              <div class="flex items-center gap-4 text-xs text-muted-ink">
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="size-2.5 rounded-full bar-accent-fill"></span> Net Value
+                </span>
+                <span class="inline-flex items-center gap-1.5">
+                  <span class="size-2.5 rounded-full" style="background-color: var(--accent-secondary)"></span> F1 Curve
+                </span>
+              </div>
+            </div>
+            <div id="lab-value-chart" class="w-full"></div>
+          </div>
+
+          <div class="lg:col-span-5 space-y-4">
+            <div class="surface-subtle rounded-xl p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between">
+                <h4 class="text-sm font-semibold text-ink">Confusion Matrix (Simulated)</h4>
+                <span id="cm-unit-legend" class="text-[11px] font-mono-num text-muted-ink"></span>
+              </div>
+              <div class="grid grid-cols-2 gap-2.5 text-center">
+                <div class="rounded-xl p-3 bg-emerald-500/10 border border-emerald-500/30">
+                  <div class="text-[11px] uppercase tracking-wide font-semibold text-emerald-300">True Positive</div>
+                  <div id="cm-tp" class="font-mono-num text-xl font-bold text-ink mt-0.5">0</div>
+                  <div id="cm-tp-val" class="font-mono-num text-[11px] text-emerald-300 mt-0.5">+$0</div>
+                </div>
+                <div class="rounded-xl p-3 bg-amber-500/10 border border-amber-500/30">
+                  <div class="text-[11px] uppercase tracking-wide font-semibold text-amber-300">False Positive</div>
+                  <div id="cm-fp" class="font-mono-num text-xl font-bold text-ink mt-0.5">0</div>
+                  <div id="cm-fp-val" class="font-mono-num text-[11px] text-amber-300 mt-0.5">-$0</div>
+                </div>
+                <div class="rounded-xl p-3 bg-rose-500/10 border border-rose-500/30">
+                  <div class="text-[11px] uppercase tracking-wide font-semibold text-rose-300">False Negative</div>
+                  <div id="cm-fn" class="font-mono-num text-xl font-bold text-ink mt-0.5">0</div>
+                  <div id="cm-fn-val" class="font-mono-num text-[11px] text-rose-300 mt-0.5">-$0</div>
+                </div>
+                <div class="rounded-xl p-3 surface-subtle">
+                  <div class="text-[11px] uppercase tracking-wide font-semibold text-muted-ink">True Negative</div>
+                  <div id="cm-tn" class="font-mono-num text-xl font-bold text-ink mt-0.5">0</div>
+                  <div class="font-mono-num text-[11px] text-muted-ink mt-0.5">$0 baseline</div>
+                </div>
+              </div>
+            </div>
+
+            <div class="surface-subtle rounded-xl p-4 sm:p-5 space-y-3">
+              <h4 class="text-sm font-semibold text-ink">Primary Detection Signals</h4>
+              <div id="lab-shap-bars" class="space-y-2.5"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TECHNICAL SKILLS MATRIX ==================== -->
+    <section id="skills" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 section-divider">
+      <div class="flex items-start gap-3 sm:gap-4 max-w-2xl mb-10" data-reveal>
+        <span class="scroll-parallax-num parallax-num-ink font-display text-4xl sm:text-6xl font-extrabold select-none leading-none shrink-0" data-parallax="-14">04</span>
+        <div class="space-y-2 min-w-0">
+          <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">Technical Skills</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Data Science, Computer Vision &amp; Engineering Stack</h2>
+          <p class="text-sm sm:text-base text-muted-ink">
+            Core languages, ML frameworks, vector databases, BI analytics, and cloud tools from my resume.
+          </p>
+        </div>
+      </div>
+
+      <div id="skills-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by app.js -->
+      </div>
+    </section>
+
+    <!-- ==================== EXPERIENCE & EDUCATION ==================== -->
+    <section id="experience" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 section-divider">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+        <div class="lg:col-span-8 space-y-8">
+          <div class="flex items-start gap-3 sm:gap-4" data-reveal>
+            <span class="scroll-parallax-num parallax-num-ink font-display text-4xl sm:text-6xl font-extrabold select-none leading-none shrink-0" data-parallax="14">05</span>
+            <div class="space-y-1 min-w-0">
+              <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">Internship Experience</p>
+              <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Industry Track Record</h2>
+            </div>
+          </div>
+
+          <div class="relative pl-8 sm:pl-10">
+            <svg
+              id="exp-timeline-svg"
+              viewBox="0 0 16 600"
+              width="16"
+              height="600"
+              preserveAspectRatio="none"
+              class="absolute left-1.5 sm:left-2.5 top-3 bottom-3 w-4 h-[calc(100%-1.5rem)] pointer-events-none"
+              aria-hidden="true"
+            >
+              <line x1="8" y1="0" x2="8" y2="600" stroke="var(--border-strong)" stroke-width="2" />
+              <line
+                id="exp-active-line"
+                x1="8"
+                y1="0"
+                x2="8"
+                y2="600"
+                stroke="var(--accent-primary)"
+                stroke-width="3"
+                stroke-dasharray="600"
+                stroke-dashoffset="600"
+              />
+            </svg>
+
+            <div id="experience-list" class="space-y-6">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-4 space-y-6">
+          <div class="space-y-1" data-reveal>
+            <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">Education</p>
+            <h3 class="font-display text-xl sm:text-2xl font-bold text-ink">Academic Foundation</h3>
+          </div>
+          <div id="education-list" class="space-y-4">
+            <!-- Populated by app.js -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CERTIFICATIONS & LANGUAGES ==================== -->
+    <section id="credentials" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16 section-divider">
+      <div class="flex items-start gap-3 sm:gap-4 max-w-2xl mb-10" data-reveal>
+        <span class="scroll-parallax-num parallax-num-ink font-display text-4xl sm:text-6xl font-extrabold select-none leading-none shrink-0" data-parallax="-12">06</span>
+        <div class="space-y-1 min-w-0">
+          <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">Credentials &amp; Languages</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Certifications &amp; Multilingual Proficiency</h2>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div id="certifications-grid" class="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <!-- Populated by app.js -->
+        </div>
+
+        <div class="lg:col-span-4 space-y-4">
+          <article data-reveal="scale" class="surface-card spotlight-card rounded-2xl p-6 space-y-4">
+            <div>
+              <p class="font-mono-num text-xs uppercase tracking-wider text-signal font-semibold">Languages</p>
+              <h3 class="font-display text-lg font-bold text-ink mt-0.5">Spoken Proficiency</h3>
+            </div>
+            <div id="languages-list" class="space-y-2.5">
+              <!-- Populated by app.js -->
+            </div>
+          </article>
+
+          <article data-reveal="scale" class="surface-card spotlight-card rounded-2xl p-6 space-y-3">
+            <p class="font-mono-num text-xs uppercase tracking-wider text-accent font-semibold">Verified Resume</p>
+            <h3 class="font-display text-lg font-bold text-ink">Inshal_azeem_resume_2026.pdf</h3>
+            <p class="text-xs text-muted-ink leading-relaxed">
+              View or download the full 2-page PDF resume referenced across this portfolio.
+            </p>
+            <a
+              href="./Inshal_azeem_resume_2026.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center justify-between w-full min-h-[44px] px-4 py-2 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer"
+            >
+              <span>Open Resume PDF</span>
+              <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M7 17 17 7M7 7h10v10"></path>
+              </svg>
+            </a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== CONTACT ==================== -->
+    <section id="contact" class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 section-divider">
+      <div class="surface-card spotlight-card rounded-2xl p-6 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start" data-reveal="scale">
+        <div class="lg:col-span-5 space-y-5">
+          <p class="font-mono-num text-xs uppercase tracking-widest text-signal font-semibold">07 / Initiate Contact</p>
+          <h2 class="font-display text-2xl sm:text-3xl font-bold text-ink">Open to Entry-Level Data Scientist Roles.</h2>
+          <p class="text-sm sm:text-base text-muted-ink leading-relaxed">
+            Looking to apply predictive modeling, computer vision, OCR optimization, and RAG pipelines to real-world business problems. Let&apos;s connect.
+          </p>
+
+          <div class="space-y-3 pt-1">
+            <div class="flex items-center gap-3">
+              <span class="size-10 rounded-xl surface-subtle flex items-center justify-center text-accent shrink-0">
+                <svg class="size-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+              </span>
+              <div class="min-w-0 flex-1">
+                <div class="text-xs text-muted-ink">Direct Email</div>
+                <a id="contact-email-link" href="mailto:inshalazeem84@gmail.com" class="font-mono-num text-sm font-semibold text-ink hover:text-accent truncate block">
+                  inshalazeem84@gmail.com
+                </a>
+              </div>
+              <button
+                id="copy-email-contact"
+                type="button"
+                aria-label="Copy email address"
+                class="min-h-[40px] px-3 rounded-lg surface-subtle surface-subtle-hover text-xs font-medium text-secondary-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                Copy
+              </button>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="size-10 rounded-xl surface-subtle flex items-center justify-center text-emerald-accent shrink-0">
+                <svg class="size-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+              </span>
+              <div>
+                <div class="text-xs text-muted-ink">Phone</div>
+                <a id="contact-phone-link" href="tel:+917982954770" class="font-mono-num text-sm font-medium text-ink hover:text-accent">+91 7982954770</a>
+              </div>
+            </div>
+
+            <div class="flex items-center gap-3">
+              <span class="size-10 rounded-xl surface-subtle flex items-center justify-center text-signal shrink-0">
+                <svg class="size-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+                  <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+              </span>
+              <div>
+                <div class="text-xs text-muted-ink">Location</div>
+                <div id="contact-location" class="text-sm font-medium text-ink">India · Open to Entry-Level Data Scientist Roles</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <form id="contact-form" class="lg:col-span-7 space-y-4" novalidate>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="input-name" class="block text-sm font-medium text-ink">
+                Name <span class="text-rose-500" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="input-name"
+                name="name"
+                type="text"
+                required
+                autocomplete="name"
+                placeholder="Recruiter / Hiring Manager"
+                class="w-full h-11 px-3.5 rounded-xl input-olive text-sm"
+              />
+            </div>
+            <div class="space-y-1.5">
+              <label for="input-email" class="block text-sm font-medium text-ink">
+                Email <span class="text-rose-500" aria-hidden="true">*</span>
+              </label>
+              <input
+                id="input-email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                placeholder="name@company.com"
+                class="w-full h-11 px-3.5 rounded-xl input-olive text-sm"
+              />
+            </div>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="input-topic" class="block text-sm font-medium text-ink">Topic</label>
+            <select
+              id="input-topic"
+              name="topic"
+              class="w-full h-11 px-3.5 rounded-xl input-olive text-sm cursor-pointer"
+            >
+              <option value="Data Scientist Role">Data Scientist Role</option>
+              <option value="Computer Vision / GenAI Opportunity">Computer Vision / GenAI Opportunity</option>
+              <option value="Project Collaboration">Project Collaboration</option>
+            </select>
+          </div>
+
+          <div class="space-y-1.5">
+            <label for="input-message" class="block text-sm font-medium text-ink">
+              Message <span class="text-rose-500" aria-hidden="true">*</span>
+            </label>
+            <textarea
+              id="input-message"
+              name="message"
+              rows="4"
+              required
+              placeholder="Share details about the role, team, or interview process..."
+              class="w-full p-3.5 rounded-xl input-olive text-sm"
+            ></textarea>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <button
+              type="submit"
+              class="inline-flex items-center gap-2 min-h-[46px] px-6 py-2.5 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+            >
+              <span>Compose Email Draft</span>
+              <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m22 2-7 20-4-9-9-4Z"></path>
+                <path d="M22 2 11 13"></path>
+              </svg>
+            </button>
+            <p id="form-feedback" role="status" aria-live="polite" class="text-xs font-medium text-muted-ink"></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="section-divider py-8">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted-ink">
+      <p>&copy; <span id="footer-year"></span> <span id="footer-name">Inshal Azeem</span> · Reference: <a href="./Inshal_azeem_resume_2026.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink">Inshal_azeem_resume_2026.pdf</a></p>
+      <a href="#hero" class="hover:text-ink transition-colors font-mono-num text-xs">TOP &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE BOTTOM QUICK-JUMP DOCK ==================== -->
+  <nav
+    id="mobile-dock"
+    aria-label="Mobile Quick Navigation"
+    class="md:hidden fixed bottom-3 left-3 right-3 z-40 mobile-dock rounded-2xl px-1.5 pt-1.5 grid grid-cols-5 gap-1"
+  >
+    <a href="#hero" data-dock="hero" class="mobile-dock-item is-active min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-num font-medium">
+      <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"></path>
+        <circle cx="12" cy="7" r="4"></circle>
+      </svg>
+      <span>Profile</span>
+    </a>
+    <a href="#projects" data-dock="projects" class="mobile-dock-item min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-num font-medium">
+      <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="7" height="7" x="3" y="3" rx="1"></rect>
+        <rect width="7" height="7" x="14" y="3" rx="1"></rect>
+        <rect width="7" height="7" x="14" y="14" rx="1"></rect>
+        <rect width="7" height="7" x="3" y="14" rx="1"></rect>
+      </svg>
+      <span>Projects</span>
+    </a>
+    <a href="#lab" data-dock="lab" class="mobile-dock-item min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-num font-medium">
+      <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"></path>
+      </svg>
+      <span>CV Lab</span>
+    </a>
+    <a href="#skills" data-dock="skills" class="mobile-dock-item min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-num font-medium">
+      <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <polyline points="16 18 22 12 16 6"></polyline>
+        <polyline points="8 6 2 12 8 18"></polyline>
+      </svg>
+      <span>Skills</span>
+    </a>
+    <a href="#contact" data-dock="contact" class="mobile-dock-item min-h-[46px] rounded-xl flex flex-col items-center justify-center gap-0.5 text-[10px] font-mono-num font-medium">
+      <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+      </svg>
+      <span>Contact</span>
+    </a>
+  </nav>
+
+  <!-- ==================== PROJECT CASE STUDY MODAL ==================== -->
+  <div
+    id="project-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-6 modal-backdrop"
+  >
+    <div
+      id="modal-panel"
+      class="surface-card rounded-t-3xl sm:rounded-2xl w-full max-w-4xl max-h-[92dvh] overflow-y-auto p-5 sm:p-8 modal-sheet-safe space-y-6 relative"
+    >
+      <div class="flex items-start justify-between gap-4 pb-4 border-b olive-rule">
+        <div class="space-y-1.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="modal-category" class="badge-accent px-2.5 py-0.5 rounded-full text-xs font-medium"></span>
+            <span id="modal-year" class="font-mono-num text-xs text-muted-ink"></span>
+            <span id="modal-metric" class="badge-emerald px-2.5 py-0.5 rounded-full text-xs font-mono-num font-semibold"></span>
+          </div>
+          <h3 id="modal-title" class="font-display text-xl sm:text-2xl font-bold text-ink"></h3>
+          <p id="modal-dataset" class="text-xs font-mono-num text-muted-ink"></p>
+        </div>
+
+        <button
+          id="modal-close-btn"
+          type="button"
+          aria-label="Close project details"
+          class="size-11 rounded-xl surface-subtle surface-subtle-hover flex items-center justify-center text-ink cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+        >
+          <svg class="size-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+        <div class="md:col-span-5 space-y-2">
+          <h4 class="text-xs font-mono-num uppercase tracking-wider text-muted-ink font-semibold">Problem Context</h4>
+          <p id="modal-problem" class="text-sm text-secondary-ink leading-relaxed"></p>
+        </div>
+        <div class="md:col-span-7 space-y-2">
+          <h4 class="text-xs font-mono-num uppercase tracking-wider text-muted-ink font-semibold">Implementation &amp; Modeling</h4>
+          <ul id="modal-approach" class="space-y-2 text-sm text-secondary-ink list-disc pl-5"></ul>
+        </div>
+      </div>
+
+      <!-- System Pipeline Flow (Vertical cards on mobile, SVG on sm+) -->
+      <div class="surface-subtle rounded-xl p-4 sm:p-5 space-y-3">
+        <h4 class="text-sm font-semibold text-ink">System Architecture Flow</h4>
+        <div id="modal-arch-container" class="w-full"></div>
+      </div>
+
+      <!-- Verified Outcomes (Stacked cards on mobile, Table on sm+) -->
+      <div class="space-y-2.5">
+        <h4 class="text-xs font-mono-num uppercase tracking-wider text-muted-ink font-semibold">Verified Resume Outcomes</h4>
+        <div id="modal-outcomes-mobile" class="sm:hidden space-y-2.5"></div>
+        <div class="hidden sm:block overflow-x-auto rounded-xl border olive-rule">
+          <table class="w-full text-left text-sm">
+            <thead class="surface-subtle text-xs uppercase font-mono-num text-muted-ink">
+              <tr>
+                <th class="px-4 py-3">Outcome Dimension</th>
+                <th class="px-4 py-3">Result</th>
+                <th class="px-4 py-3">Scope</th>
+              </tr>
+            </thead>
+            <tbody id="modal-outcomes-body" class="divide-y olive-rule font-mono-num"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+        <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+        <div id="modal-links" class="flex flex-wrap gap-2.5"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== IA-01 SPACE ASTEROID GAME MODAL ==================== -->
+  <div
+    id="bot-game-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="game-modal-title"
+    class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-6 modal-backdrop"
+  >
+    <div
+      id="game-modal-panel"
+      class="surface-card rounded-t-3xl sm:rounded-2xl w-full max-w-4xl max-h-[94dvh] overflow-y-auto p-4 sm:p-6 modal-sheet-safe space-y-4 relative"
+    >
+      <!-- Top Arcade HUD Header -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b olive-rule">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="size-10 rounded-xl surface-subtle flex items-center justify-center shrink-0">
+            <svg class="size-5 text-signal" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="5.5" r="2.5"></circle>
+              <path d="M12 8v6"></path>
+              <rect x="4" y="14" width="16" height="6" rx="2"></rect>
+              <path d="M8 14v-1"></path>
+              <circle cx="16.5" cy="17" r="0.8" fill="currentColor"></circle>
+            </svg>
+          </span>
+          <div class="min-w-0">
+            <p class="font-mono-num text-[10px] uppercase tracking-widest text-signal font-semibold">Arcade Defense Mini-Game</p>
+            <h3 id="game-modal-title" class="font-display text-lg sm:text-xl font-bold text-ink truncate">IA-01 // Asteroid Laser Defense</h3>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <div class="px-3 py-1.5 rounded-xl surface-subtle font-mono-num text-xs">
+            <span class="text-muted-ink">SCORE</span>
+            <span id="game-score-val" class="text-accent font-bold ml-1.5">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl surface-subtle font-mono-num text-xs">
+            <span class="text-muted-ink">BEST</span>
+            <span id="game-best-val" class="text-ink font-bold ml-1.5">0</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl surface-subtle font-mono-num text-xs">
+            <span class="text-muted-ink">WAVE</span>
+            <span id="game-wave-val" class="text-emerald-accent font-bold ml-1.5">1</span>
+          </div>
+          <div class="px-3 py-1.5 rounded-xl surface-subtle font-mono-num text-xs flex items-center gap-1.5">
+            <span class="text-muted-ink">SHIELD</span>
+            <span id="game-lives-val" class="inline-flex items-center gap-1" aria-label="3 shields remaining"></span>
+          </div>
+
+          <button
+            id="game-sound-btn"
+            type="button"
+            aria-label="Toggle arcade sound effects"
+            title="Toggle sound effects"
+            class="size-10 rounded-xl surface-subtle surface-subtle-hover flex items-center justify-center text-ink cursor-pointer"
+          >
+            <svg id="game-sound-on-icon" class="size-4 text-accent" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+            <svg id="game-sound-off-icon" class="size-4 text-muted-ink hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+              <line x1="22" y1="9" x2="16" y2="15"></line>
+              <line x1="16" y1="9" x2="22" y2="15"></line>
+            </svg>
+          </button>
+
+          <button
+            id="game-close-btn"
+            type="button"
+            aria-label="Close space mini-game"
+            class="size-10 rounded-xl surface-subtle surface-subtle-hover flex items-center justify-center text-ink cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+          >
+            <svg class="size-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 6 6 18M6 6l12 12"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Space Shooter Arena -->
+      <div class="game-arena-wrap relative rounded-2xl overflow-hidden border olive-rule bg-[#060805]">
+        <canvas
+          id="space-game-canvas"
+          width="760"
+          height="430"
+          class="w-full h-auto block cursor-crosshair select-none"
+          aria-label="IA-01 Asteroid Laser Defense space arena. Move with mouse, arrow keys, or WASD. Shoot with click or Spacebar."
+        ></canvas>
+
+        <!-- Lose / Game Over Overlay -->
+        <div
+          id="game-over-overlay"
+          class="hidden absolute inset-0 bg-black/80 backdrop-blur-sm flex-col items-center justify-center p-6 text-center gap-4"
+        >
+          <span class="badge-signal px-3 py-1 rounded-full text-xs font-mono-num font-semibold">
+            SHIELDS DEPLETED // YOU LOSE
+          </span>
+          <h4 class="font-display text-2xl sm:text-3xl font-extrabold text-ink">
+            Asteroids Breached Your Defense!
+          </h4>
+          <p id="game-over-reason" class="text-sm text-secondary-ink max-w-md">
+            Incoming space rocks overwhelmed IA-01 before they could all be destroyed.
+          </p>
+
+          <div class="grid grid-cols-3 gap-3 w-full max-w-md pt-1">
+            <div class="surface-subtle rounded-xl p-3">
+              <div class="text-[10px] font-mono-num text-muted-ink">FINAL SCORE</div>
+              <div id="game-final-score" class="font-display text-xl font-bold text-accent mt-0.5">0</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-3">
+              <div class="text-[10px] font-mono-num text-muted-ink">DESTROYED</div>
+              <div id="game-final-kills" class="font-display text-xl font-bold text-emerald-accent mt-0.5">0</div>
+            </div>
+            <div class="surface-subtle rounded-xl p-3">
+              <div class="text-[10px] font-mono-num text-muted-ink">BEST SCORE</div>
+              <div id="game-final-best" class="font-display text-xl font-bold text-ink mt-0.5">0</div>
+            </div>
+          </div>
+
+          <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
+            <button
+              id="game-restart-btn"
+              type="button"
+              class="min-h-[44px] px-5 py-2.5 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer"
+            >
+              Play Again
+            </button>
+            <button
+              id="game-exit-btn"
+              type="button"
+              class="min-h-[44px] px-5 py-2.5 rounded-xl surface-subtle surface-subtle-hover text-secondary-ink font-medium text-sm cursor-pointer"
+            >
+              Back to Portfolio
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Controls Bar & Mobile Arcade Buttons -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs font-mono-num text-muted-ink">
+        <p>
+          <span class="text-ink font-semibold">Controls:</span>
+          Move with <span class="text-accent">Mouse / Touch</span> or <span class="text-accent">&larr; &rarr; / WASD</span> · Shoot lasers with <span class="text-signal">Click / Space</span> · Destroy asteroids before they hit you or pass!
+        </p>
+
+        <div class="flex sm:hidden items-center justify-between gap-2 pt-1">
+          <div class="flex items-center gap-2">
+            <button
+              id="touch-left-btn"
+              type="button"
+              aria-label="Move robot left"
+              class="h-12 w-16 rounded-xl surface-subtle text-ink font-bold text-lg active:scale-95"
+            >&larr;</button>
+            <button
+              id="touch-right-btn"
+              type="button"
+              aria-label="Move robot right"
+              class="h-12 w-16 rounded-xl surface-subtle text-ink font-bold text-lg active:scale-95"
+            >&rarr;</button>
+          </div>
+          <button
+            id="touch-fire-btn"
+            type="button"
+            class="h-12 px-6 rounded-xl btn-olive-primary font-bold text-xs tracking-wider active:scale-95"
+          >FIRE LASER</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-24 md:bottom-6 right-4 md:right-6 left-4 md:left-auto z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl toast-olive text-sm font-medium shadow-xl"
+  >
+    <svg class="size-4 text-emerald-400 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="20 6 9 17 4 12"></polyline>
+    </svg>
+    <span id="toast-message">Copied to clipboard</span>
+  </div>
+
+  <!-- Miniature Scroll-Activated Pixel Cursor Companion -->
+  <div
+    id="cursor-bot-follower"
+    aria-hidden="true"
+    class="cursor-bot-follower"
+  >
+    <canvas id="cursor-bot-canvas" width="24" height="24"></canvas>
+  </div>
+
+  <script src="./portfolio-data.js"></script>
+  <script src="./app.js"></script>
+  <script type="module" src="./bot3d.js"></script>
+  <script src="./space-game.js"></script>
+</body>
+</html>
