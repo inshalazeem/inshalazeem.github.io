@@ -144,6 +144,7 @@ window.PORTFOLIO_DATA = {
     "Computer Vision",
     "GenAI & RAG",
     "Full-Stack ML",
+    "Mobile & Web Apps",
   ],
 
   projects: [
@@ -245,6 +246,40 @@ window.PORTFOLIO_DATA = {
       ],
       links: {
         resume: "./Inshal_azeem_resume_2026.pdf",
+      },
+    },
+    {
+      id: "invoflow-app",
+      title: "Invoflow — GST Invoicing, Inventory & Customer Ledger Mobile App",
+      category: "Mobile & Web Apps",
+      year: "2026 · Interactive Demo",
+      featured: true,
+      metricBadge: "Live React 19 + Capacitor 9 Android App",
+      summary:
+        "Full-stack mobile and web GST billing, stock catalog, Tax Invoice PDF generator, and customer ledger app built with React 19, TypeScript, Tailwind CSS v4, Express/SQLite, jsPDF, and Capacitor 9—running live below inside an interactive mobile simulator.",
+      problem:
+        "Small retail shops and wholesalers needed fast offline-capable GST invoice creation, HSN-mapped stock control, and partial-payment customer ledgers on mobile without slow spreadsheets.",
+      approach: [
+        "Built a mobile-first Sales Builder with predictive item autocomplete, HSN codes, per-item & invoice discounts, automatic CGST/SGST vs. IGST calculation, and cash/credit billing.",
+        "Crafted a glassmorphic 5-tab bottom dock (Dashboard, Sales, Products, Invoices, Customers), 5 switchable UI themes including Midnight Glass, and a Normal/Dark app icon switcher.",
+        "Engineered client-side jsPDF A4 Tax Invoice export across 5 print themes, WhatsApp sharing, and offline IndexedDB/localStorage persistence paired with an Express + SQLite backend and Android APK build.",
+      ],
+      dataset: "Live Offline Browser Sandbox · Pre-seeded Products, Customers & GST Invoices (IndexedDB)",
+      stack: ["React 19", "TypeScript", "Tailwind CSS v4", "Capacitor 9", "jsPDF", "Express + SQLite"],
+      outcomes: [
+        { label: "Live Interactive App", value: "Try Below", detail: "Full working app embedded in the phone simulator" },
+        { label: "Print & App Themes", value: "5 + 5", detail: "5 PDF invoice themes & 5 switchable mobile UI themes" },
+        { label: "Offline + Native APK", value: "Capacitor 9", detail: "IndexedDB offline persistence & Android APK pipeline" },
+      ],
+      architectureSteps: [
+        "Mobile Sales Builder",
+        "GST & Ledger Math",
+        "IndexedDB / SQLite",
+        "jsPDF & Android APK",
+      ],
+      links: {
+        demo: "#mobile-showcase",
+        standalone: "./invoflow-app/index.html",
       },
     },
   ],

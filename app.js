@@ -793,10 +793,11 @@
 
     grid.innerHTML = filtered
       .map((proj, idx) => {
-        const isFlagship = activeCategory === "All" && idx === 0;
+        const isFlagship = activeCategory === "All" && (idx === 0 || proj.id === "invoflow-app");
         const primaryOutcome = proj.outcomes[0];
 
         if (isFlagship) {
+          const flagshipLabel = proj.id === "invoflow-app" ? "LIVE INTERACTIVE APP" : "FEATURED PROJECT";
           return `
           <article
             data-reveal="scale"
@@ -806,7 +807,7 @@
             <div class="lg:col-span-7 flex flex-col justify-between gap-4">
               <div class="space-y-3">
                 <div class="flex flex-wrap items-center gap-2">
-                  <span class="badge-signal px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-semibold">FEATURED PROJECT</span>
+                  <span class="badge-signal px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-semibold">${flagshipLabel}</span>
                   <span class="badge-accent px-2.5 py-0.5 rounded-full text-xs font-medium">${escapeHtml(proj.category)}</span>
                   <span class="font-mono-num text-xs text-muted-ink">${escapeHtml(proj.year)}</span>
                 </div>
@@ -838,16 +839,28 @@
                   .join("")}
               </div>
 
-              <button
-                type="button"
-                data-project-id="${escapeHtml(proj.id)}"
-                class="open-case-study w-full min-h-[44px] px-4 py-2 rounded-xl btn-olive-primary font-semibold text-sm flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
-              >
-                <span>Inspect Architecture &amp; Outcomes</span>
-                <svg class="size-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M5 12h14M12 5l7 7-7 7"></path>
-                </svg>
-              </button>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <button
+                  type="button"
+                  data-project-id="${escapeHtml(proj.id)}"
+                  class="open-case-study flex-1 min-h-[44px] px-4 py-2 rounded-xl btn-olive-primary font-semibold text-sm flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+                >
+                  <span>Inspect Architecture &amp; Outcomes</span>
+                  <svg class="size-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                  </svg>
+                </button>
+                ${
+                  proj.links?.demo
+                    ? `<a
+                        href="${escapeHtml(proj.links.demo)}"
+                        class="min-h-[44px] px-4 py-2 rounded-xl btn-olive-subtle font-semibold text-sm inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+                      >
+                        <span>Try Mobile App &darr;</span>
+                      </a>`
+                    : ""
+                }
+              </div>
             </div>
           </article>`;
         }
@@ -898,16 +911,28 @@
                 .join("")}
             </div>
 
-            <button
-              type="button"
-              data-project-id="${escapeHtml(proj.id)}"
-              class="open-case-study w-full min-h-[44px] px-4 py-2 rounded-xl btn-olive-subtle font-semibold text-sm flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
-            >
-              <span>Inspect System Details</span>
-              <svg class="size-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M5 12h14M12 5l7 7-7 7"></path>
-              </svg>
-            </button>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button
+                type="button"
+                data-project-id="${escapeHtml(proj.id)}"
+                class="open-case-study flex-1 min-h-[44px] px-4 py-2 rounded-xl btn-olive-subtle font-semibold text-sm flex items-center justify-between cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <span>Inspect System Details</span>
+                <svg class="size-4 shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+              </button>
+              ${
+                proj.links?.demo
+                  ? `<a
+                      href="${escapeHtml(proj.links.demo)}"
+                      class="min-h-[44px] px-4 py-2 rounded-xl btn-olive-primary font-semibold text-sm inline-flex items-center justify-center gap-1.5 shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+                    >
+                      <span>Try Live Mobile App</span>
+                    </a>`
+                  : ""
+              }
+            </div>
           </div>
         </article>`;
       })
@@ -1018,6 +1043,8 @@
       .join("");
 
     const linkEntries = [];
+    if (proj.links?.demo) linkEntries.push({ label: "Launch Mobile Simulator", href: proj.links.demo, isHashJump: true });
+    if (proj.links?.standalone) linkEntries.push({ label: "Open Fullscreen Demo", href: proj.links.standalone });
     if (proj.links?.resume) linkEntries.push({ label: "View Resume PDF", href: proj.links.resume });
 
     $("#modal-links").innerHTML = linkEntries
@@ -1025,8 +1052,7 @@
         (l) => `
       <a
         href="${escapeHtml(l.href)}"
-        target="_blank"
-        rel="noopener noreferrer"
+        ${l.isHashJump ? 'data-close-modal-jump="1"' : 'target="_blank" rel="noopener noreferrer"'}
         class="inline-flex items-center gap-1.5 min-h-[40px] px-4 py-2 rounded-xl btn-olive-primary text-xs font-semibold cursor-pointer"
       >
         <span>${escapeHtml(l.label)}</span>
@@ -1036,6 +1062,12 @@
       </a>`
       )
       .join("");
+
+    $$('[data-close-modal-jump="1"]', $("#modal-links")).forEach((a) => {
+      a.addEventListener("click", () => {
+        closeProjectModal();
+      });
+    });
 
     const modal = $("#project-modal");
     modal.classList.remove("hidden");
@@ -1501,6 +1533,80 @@
     });
   }
 
+  function initMobilePhoneShowcase() {
+    const iframe = $("#invoflow-iframe");
+    const tabsWrap = $("#phone-screen-tabs");
+    const resetBtn = $("#phone-reset-btn");
+    if (!iframe) return;
+
+    function syncTabButtons(activeTab) {
+      if (!tabsWrap) return;
+      $$(".phone-tab-btn", tabsWrap).forEach((btn) => {
+        const isMatch = btn.dataset.phoneTab === activeTab;
+        btn.classList.toggle("btn-olive-primary", isMatch);
+        btn.classList.toggle("font-semibold", isMatch);
+        btn.classList.toggle("surface-subtle", !isMatch);
+        btn.classList.toggle("surface-subtle-hover", !isMatch);
+        btn.classList.toggle("text-secondary-ink", !isMatch);
+        btn.classList.toggle("font-medium", !isMatch);
+      });
+    }
+
+    if (tabsWrap) {
+      $$(".phone-tab-btn", tabsWrap).forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const tab = btn.dataset.phoneTab;
+          if (!tab) return;
+          syncTabButtons(tab);
+          try {
+            if (iframe.contentWindow) {
+              iframe.contentWindow.location.hash = "#" + tab;
+              return;
+            }
+          } catch (e) {}
+          iframe.src = "./invoflow-app/index.html#" + tab;
+        });
+      });
+    }
+
+    iframe.addEventListener("load", () => {
+      try {
+        const win = iframe.contentWindow;
+        if (!win) return;
+        const syncFromIframe = () => {
+          const h = (win.location.hash || "#dashboard").replace(/^#/, "").split("&")[0];
+          if (h) syncTabButtons(h);
+        };
+        win.addEventListener("hashchange", syncFromIframe);
+        syncFromIframe();
+      } catch (e) {}
+    });
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", async () => {
+        try {
+          localStorage.removeItem("ledgerflow_workspace_v1");
+          localStorage.removeItem("ledgerflow_ui_theme");
+          localStorage.removeItem("ledgerflow_theme");
+          localStorage.removeItem("invoflow_app_icon");
+        } catch (e) {}
+        try {
+          if (window.indexedDB) {
+            await new Promise((resolve) => {
+              const req = window.indexedDB.deleteDatabase("ledgerflow_db");
+              req.onsuccess = resolve;
+              req.onerror = resolve;
+              req.onblocked = resolve;
+            });
+          }
+        } catch (e) {}
+        syncTabButtons("dashboard");
+        iframe.src = "./invoflow-app/index.html#dashboard";
+        showToast("Invoflow demo data reset to sample catalog");
+      });
+    }
+  }
+
   /* ------------------------------------------------------------------------
    * Initialize Portfolio & Scroll Engine
    * ------------------------------------------------------------------------ */
@@ -1512,6 +1618,7 @@
   initLossSurfaceCanvas();
   renderFilters();
   renderProjectsGrid();
+  initMobilePhoneShowcase();
   initModalEvents();
   initThresholdLab();
   renderSkills();
