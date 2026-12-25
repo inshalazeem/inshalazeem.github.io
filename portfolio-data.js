@@ -1,7 +1,7 @@
 /**
  * Central Portfolio Configuration — Inshal Azeem
  * --------------------------------------------------------------------------
- * Populated from Inshal_azeem_resume_2026.pdf.
+ * Populated from Inshal Azeem Resume 2026.pdf.
  * Add your GitHub / LinkedIn URLs inside `profile.socials` anytime.
  */
 window.PORTFOLIO_DATA = {
@@ -11,14 +11,15 @@ window.PORTFOLIO_DATA = {
     role: "Data Scientist | Machine Learning, Computer Vision & GenAI",
     headline: "Applied ML across Computer Vision, OCR optimization, and RAG pipelines.",
     subheadline:
-      "Detail-oriented Data Scientist with hands-on internship experience at AiSPRY in computer vision, railway wagon OCR optimization, and full-stack AI applications using Python, YOLOv8, Scikit-Learn, ChromaDB, FastAPI, and MySQL.",
+      "Detail-oriented Data Scientist with a strong foundation in machine learning, computer vision, statistical analysis, and business intelligence. Skilled in collecting, cleaning, and modeling structured and unstructured data to build end-to-end AI solutions and translate insights into business impact.",
     location: "India · Open to Entry-Level Data Scientist Roles",
     availability: "Seeking Entry-Level Data Scientist & Applied ML Roles",
     email: "inshalazeem84@gmail.com",
     phone: "+91 7982954770",
-    resumeUrl: "./Inshal_azeem_resume_2026.pdf",
+    resumeUrl: "./Inshal%20Azeem%20Resume%202026.pdf",
     socials: [
-      { name: "Resume PDF", url: "./Inshal_azeem_resume_2026.pdf", handle: "2026 Edition", download: true },
+      { name: "Resume PDF", url: "./Inshal%20Azeem%20Resume%202026.pdf", handle: "2026 Edition", download: true },
+      { name: "GitHub", url: "https://github.com/inshalazeem", handle: "@inshalazeem", download: false },
       { name: "Email", url: "mailto:inshalazeem84@gmail.com", handle: "inshalazeem84@gmail.com", download: false },
       { name: "Phone", url: "tel:+917982954770", handle: "+91 7982954770", download: false },
     ],
@@ -149,11 +150,113 @@ window.PORTFOLIO_DATA = {
 
   projects: [
     {
+      id: "invoflow-app",
+      title: "Invoflow — Cross-Platform GST Invoicing & Inventory Mobile App",
+      category: "Mobile & Web Apps",
+      year: "2026 · Interactive Demo",
+      featured: true,
+      metricBadge: "Live React 19 + Capacitor 9 Android APK",
+      summary:
+        "Built a cross-platform web app and native Android APK unifying mobile-first GST billing (CGST/SGST/IGST, HSN codes, discounts), real-time inventory alerts, customer payment ledgers, and branded Tax Invoice PDF export/sharing—running live in the phone simulator.",
+      problem:
+        "Small retailers and wholesalers managing stock, GST billing, and customer credit across disconnected notebooks and desktop tools faced slow invoicing, stock mismatches, and manual WhatsApp bill sharing.",
+      approach: [
+        "Built a cross-platform web app and native Android APK unifying mobile-first GST billing (CGST/SGST/IGST, HSN codes, discounts), real-time inventory alerts, and customer payment ledgers.",
+        "Implemented branded Tax Invoice PDF export & WhatsApp sharing (jsPDF) with 5 print themes, digital signatures, 5 mobile UI themes, and a Normal/Dark app icon switcher.",
+        "Engineered a Node.js + Express 5 + SQLite backend paired with offline IndexedDB/localStorage sync and a custom Capacitor 9 Java Android print/share plugin, tested with Vitest.",
+      ],
+      dataset: "Live Browser Sandbox · Pre-seeded Products, Customers & GST Invoices (Private GitHub repo: inshalazeem/invoflow)",
+      stack: ["React 19", "TypeScript", "Tailwind CSS v4", "Node.js", "Express 5", "SQLite", "jsPDF", "Capacitor 9", "Vite 8", "Vitest"],
+      outcomes: [
+        { label: "Live Interactive App", value: "Try Phone UI", detail: "Full working app embedded in the Mobile Simulator" },
+        { label: "Print & UI Themes", value: "5 + 5", detail: "5 PDF invoice themes & 5 mobile app themes" },
+        { label: "Native & Offline", value: "Capacitor 9", detail: "Android APK + offline localStorage/IndexedDB sync" },
+      ],
+      architectureSteps: [
+        "Mobile GST Builder",
+        "Stock & Ledger Engine",
+        "SQLite / Offline Sync",
+        "jsPDF & Android APK",
+      ],
+      links: {
+        demo: "#mobile-showcase",
+        standalone: "./invoflow-app/index.html",
+        resume: "./Inshal%20Azeem%20Resume%202026.pdf",
+      },
+    },
+    {
+      id: "lumina-rag",
+      title: "Lumina — AI-Powered Educational & Assessment Platform",
+      category: "GenAI & RAG",
+      year: "2026",
+      featured: true,
+      metricBadge: "100% Automated Quiz & Subjective Grading",
+      summary:
+        "Architected a RAG and multimodal LLM platform using ChromaDB vector embeddings, FastAPI, and multi-tenant RBAC to automate subjective/objective grading against answer keys and provide syllabus-grounded tutoring.",
+      problem:
+        "Educational institutions struggled to scale personalized student query support while educators spent excessive hours manually grading subjective papers and quizzes.",
+      approach: [
+        "Architected a Retrieval-Augmented Generation (RAG) and multimodal LLM pipeline using ChromaDB dense vector embeddings to ground tutoring in curriculum syllabi and eliminate hallucinations.",
+        "Engineered a FastAPI backend supporting multi-tenant Role-Based Access Control (RBAC) for students and educators.",
+        "Automated 100% of subjective and objective quiz grading against answer keys alongside real-time teacher monitoring dashboards for early student intervention.",
+      ],
+      dataset: "Curriculum syllabi, multimodal study materials & answer-key rubrics in ChromaDB",
+      stack: ["RAG", "Multimodal LLMs", "ChromaDB", "FastAPI", "Multi-Tenant RBAC", "Python"],
+      outcomes: [
+        { label: "Quiz & Subjective Grading", value: "100% Auto", detail: "Automated both objective and subjective evaluations" },
+        { label: "Hallucination Mitigation", value: "Dense RAG", detail: "Eliminated hallucinations via ChromaDB retrieval" },
+        { label: "Teacher Dashboards", value: "Real-Time", detail: "Multi-tenant RBAC & early student intervention" },
+      ],
+      architectureSteps: [
+        "Syllabus & Answer Keys",
+        "ChromaDB Vector Index",
+        "Multimodal RAG Engine",
+        "FastAPI RBAC + Dashboards",
+      ],
+      links: {
+        resume: "./Inshal%20Azeem%20Resume%202026.pdf",
+      },
+    },
+    {
+      id: "aispry-railway-cv",
+      title: "Railway Wagon Gravel Detection, OCR & Inspection Portal",
+      category: "Full-Stack ML",
+      year: "2026 · AiSPRY",
+      featured: false,
+      metricBadge: "CV + OCR + RBAC Inspection Portal",
+      summary:
+        "Production internship system at AiSPRY combining railway wagon dataset auditing, gravel residue detection, wagon ID OCR enhancement, and a full-stack RBAC monitoring web portal.",
+      problem:
+        "Railway maintenance teams lacked automated tools to inspect wagon video/images for leftover gravel buildup and reliably transcribe wagon identification numbers under real-world lighting.",
+      approach: [
+        "Annotated and audited railway wagon image datasets to ensure high-quality ground-truth labels for computer vision training and validation.",
+        "Trained and fine-tuned a gravel residue detection model to accurately identify gravel buildup inside railway wagons.",
+        "Improved Optical Character Recognition (OCR) model accuracy on railway wagon IDs through targeted preprocessing and post-processing methods.",
+        "Built a full-stack web portal with a landing page and Role-Based Access Control (RBAC), enabling railway officials to upload data for frame extraction, monitor KPI dashboards, inspect real-time computer vision detections, and flag wagons for inspection.",
+      ],
+      dataset: "Railway wagon imagery & inspection video streams · Ground-truth audited labels",
+      stack: ["Python", "Computer Vision", "OCR", "Image Preprocessing", "RBAC Web Portal", "KPI Dashboards"],
+      outcomes: [
+        { label: "Wagon Residue Model", value: "Fine-Tuned CV", detail: "Detects gravel buildup inside railway wagons" },
+        { label: "Wagon ID Transcription", value: "OCR Tuned", detail: "Targeted image pre- & post-processing" },
+        { label: "Inspection Portal", value: "End-to-End", detail: "Frame extraction, RBAC & maintenance flagging" },
+      ],
+      architectureSteps: [
+        "Data / Video Upload",
+        "Frame Extraction",
+        "Gravel CV + Wagon ID OCR",
+        "RBAC KPI & Flagging Portal",
+      ],
+      links: {
+        resume: "./Inshal%20Azeem%20Resume%202026.pdf",
+      },
+    },
+    {
       id: "switchgear-cv",
       title: "Computer Vision-Powered Switchgear Component Recognition",
       category: "Computer Vision",
       year: "2026",
-      featured: true,
+      featured: false,
       metricBadge: "95% mAP@0.50 · 75–85% Less Audit Effort",
       summary:
         "End-to-end YOLOv8 object detection pipeline that automatically identifies, classifies, and counts 24 electrical switchgear components from warehouse imagery inside a containerized Streamlit app.",
@@ -178,108 +281,7 @@ window.PORTFOLIO_DATA = {
         "Containerized Streamlit UI",
       ],
       links: {
-        resume: "./Inshal_azeem_resume_2026.pdf",
-      },
-    },
-    {
-      id: "lumina-rag",
-      title: "Lumina — AI-Powered Educational & Assessment Platform",
-      category: "GenAI & RAG",
-      year: "2026",
-      featured: true,
-      metricBadge: "100% Automated Quiz Grading",
-      summary:
-        "Syllabus-grounded AI tutoring and automated assessment platform built with Retrieval-Augmented Generation, multimodal LLMs, ChromaDB vector embeddings, and a FastAPI multi-tenant RBAC backend.",
-      problem:
-        "Generic LLM tutoring risks hallucinations outside the curriculum, while manual grading of both multiple-choice and subjective quizzes creates bottlenecks for teachers.",
-      approach: [
-        "Architected a Retrieval-Augmented Generation (RAG) pipeline pairing multimodal LLMs with ChromaDB dense vector embeddings for syllabus-grounded tutoring.",
-        "Engineered a FastAPI backend supporting multi-tenant Role-Based Access Control (RBAC) for students and educators.",
-        "Automated 100% of multiple-choice and subjective quiz grading against uploaded answer keys alongside real-time teacher monitoring dashboards.",
-      ],
-      dataset: "Curriculum syllabi, multimodal study materials & answer-key rubrics in ChromaDB",
-      stack: ["RAG", "Multimodal LLMs", "ChromaDB", "FastAPI", "Multi-Tenant RBAC", "Python"],
-      outcomes: [
-        { label: "Quiz Grading Automated", value: "100%", detail: "Both multiple-choice and subjective evaluations" },
-        { label: "Hallucination Mitigation", value: "Dense RAG", detail: "Syllabus-grounded retrieval via ChromaDB" },
-        { label: "Role-Based Dashboards", value: "Multi-Tenant", detail: "Real-time teacher monitoring & RBAC" },
-      ],
-      architectureSteps: [
-        "Syllabus & Answer Keys",
-        "ChromaDB Vector Index",
-        "Multimodal RAG Engine",
-        "FastAPI RBAC + Dashboards",
-      ],
-      links: {
-        resume: "./Inshal_azeem_resume_2026.pdf",
-      },
-    },
-    {
-      id: "aispry-railway-cv",
-      title: "Railway Wagon Gravel Detection, OCR & Inspection Portal",
-      category: "Full-Stack ML",
-      year: "2026 · AiSPRY",
-      featured: false,
-      metricBadge: "CV + OCR + RBAC Inspection App",
-      summary:
-        "Production internship system at AiSPRY combining railway wagon dataset auditing, gravel residue detection, wagon ID OCR enhancement, and a full-stack RBAC monitoring web application.",
-      problem:
-        "Railway maintenance teams lacked automated tools to inspect wagon video/images for leftover gravel buildup and reliably transcribe wagon identification numbers under real-world lighting.",
-      approach: [
-        "Annotated and audited railway wagon image datasets to verify ground-truth labels for computer vision training and validation.",
-        "Trained and fine-tuned a gravel residue detection model to identify gravel buildup inside railway wagons.",
-        "Improved OCR model accuracy on railway wagon identification numbers using targeted image preprocessing and post-processing techniques.",
-        "Built and maintained a full-stack web application with landing page and RBAC so officials can upload video/images for automated frame extraction, inspect live detections, view KPI dashboards, and flag wagons for maintenance.",
-      ],
-      dataset: "Railway wagon imagery & inspection video streams · Ground-truth audited labels",
-      stack: ["Python", "Computer Vision", "OCR", "Image Preprocessing", "RBAC Web App", "KPI Dashboards"],
-      outcomes: [
-        { label: "Wagon Residue Model", value: "Fine-Tuned CV", detail: "Detects gravel buildup inside railway wagons" },
-        { label: "Wagon ID Transcription", value: "OCR Tuned", detail: "Targeted image pre- & post-processing" },
-        { label: "Inspection Workflow", value: "End-to-End", detail: "Video frame extraction, RBAC & maintenance flags" },
-      ],
-      architectureSteps: [
-        "Video / Image Upload",
-        "Automated Frame Extraction",
-        "Gravel CV + Wagon ID OCR",
-        "RBAC KPI & Maintenance Flagging",
-      ],
-      links: {
-        resume: "./Inshal_azeem_resume_2026.pdf",
-      },
-    },
-    {
-      id: "invoflow-app",
-      title: "Invoflow — GST Invoicing, Inventory & Customer Ledger Mobile App",
-      category: "Mobile & Web Apps",
-      year: "2026 · Interactive Demo",
-      featured: true,
-      metricBadge: "Live React 19 + Capacitor 9 Android App",
-      summary:
-        "Full-stack mobile and web GST billing, stock catalog, Tax Invoice PDF generator, and customer ledger app built with React 19, TypeScript, Tailwind CSS v4, Express/SQLite, jsPDF, and Capacitor 9—running live below inside an interactive mobile simulator.",
-      problem:
-        "Small retail shops and wholesalers needed fast offline-capable GST invoice creation, HSN-mapped stock control, and partial-payment customer ledgers on mobile without slow spreadsheets.",
-      approach: [
-        "Built a mobile-first Sales Builder with predictive item autocomplete, HSN codes, per-item & invoice discounts, automatic CGST/SGST vs. IGST calculation, and cash/credit billing.",
-        "Crafted a glassmorphic 5-tab bottom dock (Dashboard, Sales, Products, Invoices, Customers), 5 switchable UI themes including Midnight Glass, and a Normal/Dark app icon switcher.",
-        "Engineered client-side jsPDF A4 Tax Invoice export across 5 print themes, WhatsApp sharing, and offline IndexedDB/localStorage persistence paired with an Express + SQLite backend and Android APK build.",
-      ],
-      dataset: "Live Offline Browser Sandbox · Pre-seeded Products, Customers & GST Invoices (IndexedDB)",
-      stack: ["React 19", "TypeScript", "Tailwind CSS v4", "Capacitor 9", "jsPDF", "Express + SQLite"],
-      outcomes: [
-        { label: "Live Interactive App", value: "Try Below", detail: "Full working app embedded in the phone simulator" },
-        { label: "Print & App Themes", value: "5 + 5", detail: "5 PDF invoice themes & 5 switchable mobile UI themes" },
-        { label: "Offline + Native APK", value: "Capacitor 9", detail: "IndexedDB offline persistence & Android APK pipeline" },
-      ],
-      architectureSteps: [
-        "Mobile Sales Builder",
-        "GST & Ledger Math",
-        "IndexedDB / SQLite",
-        "jsPDF & Android APK",
-      ],
-      links: {
-        demo: "#mobile-showcase",
-        standalone: "./invoflow-app/index.html",
+        resume: "./Inshal%20Azeem%20Resume%202026.pdf",
       },
     },
   ],
@@ -403,13 +405,13 @@ window.PORTFOLIO_DATA = {
     {
       role: "Data Scientist Intern",
       company: "AiSPRY",
-      period: "September 2026 – Present",
+      period: "Aug 2026 – Nov 2026",
       location: "India",
       highlights: [
-        "Annotated and audited railway wagon image datasets to ensure high-quality ground-truth labels for computer vision model training and validation.",
+        "Annotated and audited railway wagon image datasets to ensure high-quality ground-truth labels for computer vision training and validation.",
         "Trained and fine-tuned a gravel residue detection model to accurately identify gravel buildup inside railway wagons.",
-        "Improved Optical Character Recognition (OCR) model accuracy on railway wagon identification numbers by applying targeted image preprocessing and post-processing techniques.",
-        "Built and maintained a full-stack web application featuring a landing page and Role-Based Access Control (RBAC), enabling railway officials to upload video and image data for automated frame extraction, view KPI dashboards, inspect real-time computer vision detections, and flag wagons for maintenance inspection.",
+        "Improved Optical Character Recognition (OCR) model accuracy on railway wagon IDs through targeted preprocessing and post-processing methods.",
+        "Built a full-stack web portal with a landing page and Role-Based Access Control (RBAC), enabling railway officials to upload data for frame extraction, monitor KPI dashboards, inspect real-time computer vision detections, and flag wagons for inspection.",
       ],
     },
   ],
@@ -430,6 +432,7 @@ window.PORTFOLIO_DATA = {
   ],
 
   certifications: [
+    { title: "Professional Data Science", issuer: "360DigiTMG", category: "Data Science" },
     { title: "Python", issuer: "360DigiTMG", category: "Programming & DS" },
     { title: "MySQL", issuer: "360DigiTMG", category: "Databases" },
     { title: "Power BI", issuer: "360DigiTMG", category: "Business Intelligence" },

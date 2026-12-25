@@ -47,7 +47,7 @@
     };
   </script>
 
-  <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./styles.css?v=20261225" />
 </head>
 <body class="min-h-dvh bg-analytical-grid antialiased">
   <!-- Top Scroll Progress Ribbon -->
@@ -87,6 +87,7 @@
       <div class="hidden md:flex items-center gap-1 lg:gap-2 text-xs lg:text-sm font-medium">
         <a href="#architecture" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Workflow</a>
         <a href="#projects" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Projects</a>
+        <a href="#mobile-showcase" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer text-accent font-semibold">Mobile App</a>
         <a href="#lab" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">CV Lab</a>
         <a href="#skills" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Skills</a>
         <a href="#experience" class="nav-link px-3 py-1.5 rounded-xl cursor-pointer">Experience</a>
@@ -167,6 +168,9 @@
       <a href="#projects" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
         <span>Projects</span><span class="font-mono-num text-xs text-muted-ink">02</span>
       </a>
+      <a href="#mobile-showcase" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-semibold text-accent">
+        <span>Invoflow Mobile App</span><span class="font-mono-num text-xs text-accent">LIVE</span>
+      </a>
       <a href="#lab" class="mobile-nav-link flex items-center justify-between min-h-[48px] px-4 py-2.5 rounded-xl text-sm font-medium text-ink">
         <span>CV Confidence Lab</span><span class="font-mono-num text-xs text-muted-ink">03</span>
       </a>
@@ -184,7 +188,7 @@
       </a>
       <div class="pt-2 border-t olive-rule">
         <a
-          href="./Inshal_azeem_resume_2026.pdf"
+          href="./Inshal%20Azeem%20Resume%202026.pdf"
           target="_blank"
           rel="noopener noreferrer"
           class="flex items-center justify-center gap-2 min-h-[46px] px-4 py-2.5 rounded-xl btn-olive-primary text-sm font-semibold"
@@ -369,10 +373,21 @@
 
             <div data-reveal style="--reveal-delay: 320ms" class="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-3 pt-1">
               <a
-                href="#projects"
-                class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2.5 min-h-[48px] px-5 py-2.5 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+                href="#mobile-showcase"
+                class="col-span-2 sm:col-span-1 inline-flex items-center justify-center gap-2 min-h-[48px] px-5 py-2.5 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
               >
-                <span>Explore Key Projects</span>
+                <span>Try Invoflow Mobile App</span>
+                <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="14" height="20" x="5" y="2" rx="2" ry="2"></rect>
+                  <path d="M12 18h.01"></path>
+                </svg>
+              </a>
+
+              <a
+                href="#projects"
+                class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl surface-card surface-card-interactive text-ink font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
+              >
+                <span>Projects</span>
                 <svg class="size-4" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                   <path d="M5 12h14M12 5l7 7-7 7"></path>
                 </svg>
@@ -380,7 +395,7 @@
 
               <a
                 id="hero-resume-btn"
-                href="./Inshal_azeem_resume_2026.pdf"
+                href="./Inshal%20Azeem%20Resume%202026.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="inline-flex items-center justify-center gap-2 min-h-[48px] px-4 sm:px-5 py-2.5 rounded-xl surface-card surface-card-interactive text-ink font-semibold text-sm cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-600"
@@ -571,12 +586,8 @@
         </div>
       </div>
 
-      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <!-- Populated by app.js -->
-      </div>
-
       <!-- ==================== INVOFOW INTERACTIVE MOBILE SHOWCASE ==================== -->
-      <div id="mobile-showcase" class="mt-10 surface-card spotlight-card rounded-2xl p-5 sm:p-8" data-reveal="scale">
+      <div id="mobile-showcase" class="mb-10 surface-card spotlight-card rounded-2xl p-5 sm:p-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
           <!-- Left: Context & Live Screen Shortcuts -->
           <div class="lg:col-span-5 space-y-5">
@@ -670,12 +681,31 @@
                 </div>
 
                 <!-- Live Invoflow App Viewport -->
-                <iframe
-                  id="invoflow-iframe"
-                  src="./invoflow-app/index.html#dashboard"
-                  title="Invoflow Mobile App Live Interactive Demo"
-                  class="phone-app-iframe"
-                ></iframe>
+                <div class="relative w-full">
+                  <iframe
+                    id="invoflow-iframe"
+                    src="./invoflow-app/index.html?v=20261225#dashboard"
+                    title="Invoflow Mobile App Live Interactive Demo"
+                    class="phone-app-iframe"
+                  ></iframe>
+                  <div
+                    id="phone-file-warning"
+                    class="hidden absolute inset-0 bg-slate-950/95 text-slate-100 p-6 flex-col items-center justify-center text-center gap-4"
+                  >
+                    <span class="badge-signal px-3 py-1 rounded-full text-xs font-mono-num font-semibold">LOCAL FILE PREVIEW NOTICE</span>
+                    <p class="text-sm text-slate-300 leading-relaxed">
+                      Opening <code class="text-lime-300">index.html</code> directly via <code class="text-lime-300">file://</code> blocks interactive app scripts in browsers. Open the live hosted portfolio instead:
+                    </p>
+                    <a
+                      href="https://inshalazeem.github.io/invoflow-app/index.html"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-4 py-2.5 rounded-xl btn-olive-primary text-xs font-semibold"
+                    >
+                      Open Live Invoflow App
+                    </a>
+                  </div>
+                </div>
 
                 <!-- Bottom Gesture Navigation Pill -->
                 <div class="phone-home-bar" aria-hidden="true">
@@ -688,6 +718,10 @@
             </p>
           </div>
         </div>
+      </div>
+
+      <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <!-- Populated by app.js -->
       </div>
     </section>
 
@@ -948,12 +982,12 @@
 
           <article data-reveal="scale" class="surface-card spotlight-card rounded-2xl p-6 space-y-3">
             <p class="font-mono-num text-xs uppercase tracking-wider text-accent font-semibold">Verified Resume</p>
-            <h3 class="font-display text-lg font-bold text-ink">Inshal_azeem_resume_2026.pdf</h3>
+            <h3 class="font-display text-lg font-bold text-ink">Inshal Azeem Resume 2026.pdf</h3>
             <p class="text-xs text-muted-ink leading-relaxed">
-              View or download the full 2-page PDF resume referenced across this portfolio.
+              View or download the 2026 resume PDF referenced across this portfolio.
             </p>
             <a
-              href="./Inshal_azeem_resume_2026.pdf"
+              href="./Inshal%20Azeem%20Resume%202026.pdf"
               target="_blank"
               rel="noopener noreferrer"
               class="inline-flex items-center justify-between w-full min-h-[44px] px-4 py-2 rounded-xl btn-olive-primary font-semibold text-sm cursor-pointer"
@@ -1109,7 +1143,7 @@
   <!-- ==================== FOOTER ==================== -->
   <footer class="section-divider py-8">
     <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-muted-ink">
-      <p>&copy; <span id="footer-year"></span> <span id="footer-name">Inshal Azeem</span> · Reference: <a href="./Inshal_azeem_resume_2026.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink">Inshal_azeem_resume_2026.pdf</a></p>
+      <p>&copy; <span id="footer-year"></span> <span id="footer-name">Inshal Azeem</span> · Reference: <a href="./Inshal%20Azeem%20Resume%202026.pdf" target="_blank" rel="noopener noreferrer" class="underline hover:text-ink">Inshal Azeem Resume 2026.pdf</a></p>
       <a href="#hero" class="hover:text-ink transition-colors font-mono-num text-xs">TOP &uarr;</a>
     </div>
   </footer>
@@ -1427,9 +1461,9 @@
     <canvas id="cursor-bot-canvas" width="24" height="24"></canvas>
   </div>
 
-  <script src="./portfolio-data.js"></script>
-  <script src="./app.js"></script>
-  <script type="module" src="./bot3d.js"></script>
-  <script src="./space-game.js"></script>
+  <script src="./portfolio-data.js?v=20261225"></script>
+  <script src="./app.js?v=20261225"></script>
+  <script type="module" src="./bot3d.js?v=20261225"></script>
+  <script src="./space-game.js?v=20261225"></script>
 </body>
 </html>

@@ -128,7 +128,7 @@
             }
           });
         },
-        { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+        { threshold: 0.02, rootMargin: "0px 0px 80px 0px" }
       );
     }
 
@@ -1537,7 +1537,13 @@
     const iframe = $("#invoflow-iframe");
     const tabsWrap = $("#phone-screen-tabs");
     const resetBtn = $("#phone-reset-btn");
+    const fileWarning = $("#phone-file-warning");
     if (!iframe) return;
+
+    if (window.location.protocol === "file:" && fileWarning) {
+      fileWarning.classList.remove("hidden");
+      fileWarning.classList.add("flex");
+    }
 
     function syncTabButtons(activeTab) {
       if (!tabsWrap) return;
