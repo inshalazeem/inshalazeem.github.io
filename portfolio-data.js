@@ -405,7 +405,7 @@ window.PORTFOLIO_DATA = {
     {
       role: "Data Scientist Intern",
       company: "AiSPRY",
-      period: "Aug 2026 – Nov 2026",
+      period: "August 2026 – November 2026",
       location: "India",
       highlights: [
         "Annotated and audited railway wagon image datasets to ensure high-quality ground-truth labels for computer vision training and validation.",
