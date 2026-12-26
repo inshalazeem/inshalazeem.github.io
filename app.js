@@ -1096,8 +1096,43 @@
         if (e.target === modal) closeProjectModal();
       });
     }
+
+    const certModal = $("#cert-modal");
+    const certCloseBtn = $("#cert-modal-close");
+    if (certCloseBtn) certCloseBtn.addEventListener("click", closeCertModal);
+    if (certModal) {
+      certModal.addEventListener("click", (e) => {
+        if (e.target === certModal) closeCertModal();
+      });
+    }
+
+    const certDownloadBtn = $("#cert-download-btn");
+    if (certDownloadBtn) {
+      certDownloadBtn.addEventListener("click", () => {
+        if (activeCert) downloadCertificate(activeCert);
+      });
+    }
+
+    const certShareBtn = $("#cert-share-btn");
+    if (certShareBtn) {
+      certShareBtn.addEventListener("click", () => {
+        if (activeCert) shareCertificate(activeCert);
+      });
+    }
+
+    const certCopyBtn = $("#cert-copy-link-btn");
+    if (certCopyBtn) {
+      certCopyBtn.addEventListener("click", () => {
+        if (!activeCert) return;
+        copyToClipboard(getCertShareUrl(activeCert), "Certificate link copied to clipboard!");
+      });
+    }
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeProjectModal();
+      if (e.key === "Escape") {
+        closeProjectModal();
+        closeCertModal();
+      }
     });
   }
 
@@ -1431,29 +1466,137 @@
       .join("");
   }
 
+  let activeCert = null;
+  let lastFocusedCertTrigger = null;
+
+  function getCertShareUrl(cert) {
+    if (!cert || !cert.url) return "https://inshalazeem.github.io/#credentials";
+    if (window.location.origin && window.location.origin.startsWith("http")) {
+      return new URL(cert.url, window.location.href).href;
+    }
+    return "https://inshalazeem.github.io/" + cert.url.replace(/^\.\//, "");
+  }
+
+  function triggerBlobDownload(href, fileName) {
+    const a = document.createElement("a");
+    a.href = href;
+    a.download = fileName;
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+  }
+
+  async function downloadCertificate(cert) {
+    if (!cert || !cert.url) return;
+    const fileName = cert.fileName || (cert.title + " Certificate.pdf");
+    try {
+      if (window.location.protocol !== "file:") {
+        const res = await fetch(cert.url);
+        if (res.ok) {
+          const blob = await res.blob();
+          const objectUrl = URL.createObjectURL(blob);
+          triggerBlobDownload(objectUrl, fileName);
+          setTimeout(() => URL.revokeObjectURL(objectUrl), 1500);
+          showToast("Downloading " + fileName);
+          return;
+        }
+      }
+    } catch {
+      // Fall back to direct download link
+    }
+    triggerBlobDownload(cert.url, fileName);
+    showToast("Downloading " + fileName);
+  }
+
+  async function shareCertificate(cert) {
+    if (!cert || !cert.url) return;
+    const shareUrl = getCertShareUrl(cert);
+    const shareTitle = `${cert.title} Certificate — ${data.profile.name}`;
+    const shareText = `Check out ${data.profile.name}'s ${cert.title} certificate from ${cert.issuer}: ${shareUrl}`;
+
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, text: shareText, url: shareUrl });
+        return;
+      } catch (err) {
+        if (err && err.name === "AbortError") return;
+      }
+    }
+    copyToClipboard(shareUrl, "Certificate link copied to clipboard!");
+  }
+
+  function openCertModal(cert, triggerEl) {
+    if (!cert || !cert.url) return;
+    activeCert = cert;
+    lastFocusedCertTrigger = triggerEl || document.activeElement;
+
+    $("#cert-modal-category").textContent = cert.category;
+    $("#cert-modal-title").textContent = cert.title;
+    $("#cert-modal-meta").textContent = cert.issuedDate
+      ? `Issued by ${cert.issuer} · ${cert.issuedDate}`
+      : `Issued by ${cert.issuer}`;
+    $("#cert-modal-file").textContent = cert.fileName || cert.url.replace(/^\.\//, "");
+    $("#cert-modal-id").textContent = cert.credentialNo || "Verified";
+
+    const shareUrl = getCertShareUrl(cert);
+    const msg = `${data.profile.name} — ${cert.title} Certificate (${cert.issuer}): ${shareUrl}`;
+    const waLink = $("#cert-whatsapp-link");
+    const mailLink = $("#cert-email-link");
+    if (waLink) waLink.href = "https://wa.me/?text=" + encodeURIComponent(msg);
+    if (mailLink) {
+      mailLink.href =
+        "mailto:?subject=" +
+        encodeURIComponent(`${data.profile.name} — ${cert.title} Certificate`) +
+        "&body=" +
+        encodeURIComponent(msg);
+    }
+
+    const modal = $("#cert-modal");
+    modal.classList.remove("hidden");
+    modal.classList.add("flex");
+    document.body.style.overflow = "hidden";
+    $("#cert-download-btn").focus();
+  }
+
+  function closeCertModal() {
+    const modal = $("#cert-modal");
+    if (!modal || modal.classList.contains("hidden")) return;
+    modal.classList.add("hidden");
+    modal.classList.remove("flex");
+    document.body.style.overflow = "";
+    activeCert = null;
+    if (lastFocusedCertTrigger && typeof lastFocusedCertTrigger.focus === "function") {
+      lastFocusedCertTrigger.focus();
+    }
+  }
+
   function renderCredentials() {
-    $("#certifications-grid").innerHTML = data.certifications
+    const grid = $("#certifications-grid");
+    grid.innerHTML = data.certifications
       .map((cert, idx) => {
         const hasUrl = Boolean(cert.url);
-        const tag = hasUrl ? "a" : "article";
-        const linkAttrs = hasUrl
-          ? `href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(cert.title)} certificate PDF"`
+        const tag = hasUrl ? "button" : "article";
+        const btnAttrs = hasUrl
+          ? `type="button" data-cert-idx="${idx}" aria-label="Download or share ${escapeHtml(cert.title)} certificate"`
           : "";
         const cardClasses = hasUrl
-          ? "surface-card surface-card-interactive spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
-          : "surface-card spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3";
+          ? "surface-card surface-card-interactive spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3 text-left w-full cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+          : "surface-card spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3 text-left";
         const footerLink = hasUrl
           ? `<div class="pt-2 border-t olive-rule flex items-center justify-between text-[11px] font-mono-num text-accent font-semibold">
-               <span>View Certificate PDF</span>
-               <svg class="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                 <path d="M7 17 17 7M7 7h10v10"></path>
+               <span>Download or Share</span>
+               <svg class="size-3.5 transition-transform group-hover:scale-110" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                 <polyline points="7 10 12 15 17 10"></polyline>
+                 <line x1="12" y1="15" x2="12" y2="3"></line>
                </svg>
              </div>`
           : "";
 
         return `
-      <${tag} ${linkAttrs} data-reveal="scale" style="--reveal-delay: ${idx * 65}ms" class="${cardClasses}">
-        <div class="space-y-3">
+      <${tag} ${btnAttrs} data-reveal="scale" style="--reveal-delay: ${idx * 65}ms" class="${cardClasses}">
+        <div class="space-y-3 w-full">
           <div class="flex items-center justify-between gap-2">
             <span class="badge-accent px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-semibold">${escapeHtml(cert.category)}</span>
             <svg class="size-4 text-emerald-accent shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -1470,6 +1613,13 @@
       </${tag}>`;
       })
       .join("");
+
+    $$("[data-cert-idx]", grid).forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const cert = data.certifications[Number(btn.dataset.certIdx)];
+        if (cert) openCertModal(cert, btn);
+      });
+    });
 
     $("#languages-list").innerHTML = data.languages
       .map(
