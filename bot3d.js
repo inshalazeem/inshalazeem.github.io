@@ -1,4 +1,5 @@
 const GREETING_TEXT = "Hello there, welcome to my portfolio!";
+const SPEECH_GREETING_TEXT = "Hello there... welcome to my portfolio!";
 
 (function () {
   "use strict";
@@ -63,51 +64,247 @@ const GREETING_TEXT = "Hello there, welcome to my portfolio!";
     }, 34);
   }
 
+  let cachedVoices = [];
+  let voiceSessionId = 0;
+  let greetingAudioCtx = null;
+  let greetingTimeoutId = null;
+  let activeChimeStopper = null;
+
+  function refreshVoices() {
+    if (!("speechSynthesis" in window)) return [];
+    try {
+      const latest = window.speechSynthesis.getVoices() || [];
+      if (latest.length > 0) cachedVoices = latest;
+    } catch {
+      // Keep previously cached voices if browser blocks synchronous lookup
+    }
+    return cachedVoices;
+  }
+
+  if ("speechSynthesis" in window) {
+    refreshVoices();
+    if (typeof window.speechSynthesis.addEventListener === "function") {
+      window.speechSynthesis.addEventListener("voiceschanged", refreshVoices);
+    } else if ("onvoiceschanged" in window.speechSynthesis) {
+      window.speechSynthesis.onvoiceschanged = refreshVoices;
+    }
+  }
+
+  const GENTLE_VOICE_NAME_RE =
+    /\b(aria|jenny|ava|emma|sonia|libby|maisie|neerja|clara|mia|samantha|karen|serena|moira|tessa|fiona|zira|hazel|susan|heera)\b/;
+  const NOVELTY_VOICE_NAME_RE =
+    /espeak|zarvox|trinoids|albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|organ|whisper|fred|junior|ralph|kathy|princess/;
+
+  function scoreWelcomingVoice(voice) {
+    const lang = (voice.lang || "").toLowerCase();
+    if (!lang.startsWith("en")) return -1000;
+
+    const name = (voice.name || "").toLowerCase();
+    if (NOVELTY_VOICE_NAME_RE.test(name)) {
+      return -200;
+    }
+
+    let score = 20;
+    if (/natural|neural|online/.test(name)) score += 90;
+    if (GENTLE_VOICE_NAME_RE.test(name)) score += 80;
+    if (/google uk english female|google us english/.test(name)) score += 75;
+    if (/female|woman|soft|warm/.test(name)) score += 40;
+    if (lang.startsWith("en-us") || lang.startsWith("en-gb")) score += 10;
+    if (voice.localService === false) score += 15;
+    if (/\b(david|mark|george|richard|sean|daniel|ravi|male)\b/.test(name)) score -= 35;
+
+    return score;
+  }
+
+  function selectWelcomingVoice() {
+    const voices = refreshVoices();
+    let bestVoice = null;
+    let bestScore = -Infinity;
+
+    for (const voice of voices) {
+      const score = scoreWelcomingVoice(voice);
+      if (score > bestScore) {
+        bestScore = score;
+        bestVoice = voice;
+      }
+    }
+
+    const picked = bestScore > -200 ? bestVoice : null;
+    const name = (picked && picked.name ? picked.name : "").toLowerCase();
+    const isNeural =
+      /natural|neural|online|google/.test(name) || Boolean(picked && picked.localService === false);
+    const isGentle = isNeural || GENTLE_VOICE_NAME_RE.test(name);
+
+    return { voice: picked, isNeural, isGentle };
+  }
+
+  function playSoftGreetingChime() {
+    try {
+      const AudioCtor = window.AudioContext || window.webkitAudioContext;
+      if (!AudioCtor) return null;
+      if (!greetingAudioCtx) greetingAudioCtx = new AudioCtor();
+      if (greetingAudioCtx.state === "suspended") {
+        greetingAudioCtx.resume().catch(() => {});
+      }
+
+      const ac = greetingAudioCtx;
+      const now = ac.currentTime;
+      const filter = ac.createBiquadFilter();
+      filter.type = "lowpass";
+      filter.frequency.setValueAtTime(1150, now);
+
+      const master = ac.createGain();
+      master.gain.setValueAtTime(1, now);
+      filter.connect(master);
+      master.connect(ac.destination);
+
+      const notes = [
+        { freq: 523.25, delay: 0.0, peak: 0.032, dur: 0.42 },
+        { freq: 659.25, delay: 0.09, peak: 0.03, dur: 0.46 },
+        { freq: 783.99, delay: 0.18, peak: 0.026, dur: 0.56 },
+      ];
+      const activeNodes = [];
+
+      notes.forEach(({ freq, delay, peak, dur }) => {
+        const startAt = now + delay;
+        const osc = ac.createOscillator();
+        const env = ac.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(freq, startAt);
+
+        env.gain.setValueAtTime(0.0001, startAt);
+        env.gain.linearRampToValueAtTime(peak, startAt + 0.045);
+        env.gain.exponentialRampToValueAtTime(0.0001, startAt + dur);
+
+        osc.connect(env);
+        env.connect(filter);
+        osc.start(startAt);
+        osc.stop(startAt + dur + 0.03);
+        activeNodes.push(osc);
+      });
+
+      return () => {
+        try {
+          const stopAt = ac.currentTime;
+          master.gain.cancelScheduledValues(stopAt);
+          master.gain.setValueAtTime(master.gain.value || 1, stopAt);
+          master.gain.exponentialRampToValueAtTime(0.0001, stopAt + 0.04);
+          activeNodes.forEach((osc) => {
+            try {
+              osc.stop(stopAt + 0.05);
+            } catch {
+              // Oscillator may have already stopped
+            }
+          });
+        } catch {
+          // Ignore audio cleanup errors
+        }
+      };
+    } catch {
+      return null;
+    }
+  }
+
+  function stopGreetingAudio() {
+    voiceSessionId += 1;
+    clearTimeout(greetingTimeoutId);
+    greetingTimeoutId = null;
+    if (activeChimeStopper) {
+      activeChimeStopper();
+      activeChimeStopper = null;
+    }
+    if ("speechSynthesis" in window) {
+      try {
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+      } catch {
+        // Ignore cancellation errors
+      }
+    }
+    isSpeakingVoice = false;
+    setSpeakingVisual(false);
+    if (speakLabelEl) speakLabelEl.textContent = "Hear Greeting";
+  }
+
   function initSpeechButton(onStartWave) {
     if (!speakBtn) return;
-    if (!("speechSynthesis" in window)) {
+    const hasSpeech = "speechSynthesis" in window;
+    const hasWebAudio = Boolean(window.AudioContext || window.webkitAudioContext);
+    if (!hasSpeech && !hasWebAudio) {
       speakBtn.classList.add("hidden");
       return;
     }
 
     speakBtn.addEventListener("click", () => {
       try {
-        if (window.speechSynthesis.speaking) {
-          window.speechSynthesis.cancel();
-          isSpeakingVoice = false;
-          setSpeakingVisual(false);
-          if (speakLabelEl) speakLabelEl.textContent = "Hear Greeting";
+        if (isSpeakingVoice || (hasSpeech && window.speechSynthesis.speaking)) {
+          stopGreetingAudio();
           return;
         }
 
-        const utterance = new SpeechSynthesisUtterance(GREETING_TEXT);
-        utterance.rate = 1.0;
-        utterance.pitch = 1.06;
+        const mySession = ++voiceSessionId;
+        clearTimeout(greetingTimeoutId);
+        if (activeChimeStopper) {
+          activeChimeStopper();
+          activeChimeStopper = null;
+        }
 
-        const voices = window.speechSynthesis.getVoices();
-        const preferredVoice = voices.find(
-          (v) => v.lang && v.lang.toLowerCase().startsWith("en")
-        );
-        if (preferredVoice) utterance.voice = preferredVoice;
+        activeChimeStopper = playSoftGreetingChime();
 
-        utterance.onstart = () => {
+        if (!hasSpeech) {
           isSpeakingVoice = true;
           setSpeakingVisual(true);
           if (speakLabelEl) speakLabelEl.textContent = "Stop Audio";
           onStartWave(true);
+          greetingTimeoutId = setTimeout(() => {
+            if (voiceSessionId !== mySession) return;
+            stopGreetingAudio();
+          }, 1350);
+          return;
+        }
+
+        if (window.speechSynthesis.speaking || window.speechSynthesis.pending) {
+          window.speechSynthesis.cancel();
+        }
+
+        const utterance = new SpeechSynthesisUtterance(SPEECH_GREETING_TEXT);
+        const { voice, isNeural, isGentle } = selectWelcomingVoice();
+        if (voice) utterance.voice = voice;
+
+        utterance.volume = 0.68;
+        utterance.rate = isNeural ? 0.91 : 0.89;
+        utterance.pitch = isNeural ? 1.02 : isGentle ? 1.04 : 1.08;
+
+        let waveStarted = false;
+        const beginVisuals = () => {
+          if (voiceSessionId !== mySession) return;
+          isSpeakingVoice = true;
+          setSpeakingVisual(true);
+          if (speakLabelEl) speakLabelEl.textContent = "Stop Audio";
+          if (!waveStarted) {
+            waveStarted = true;
+            onStartWave(true);
+          }
         };
 
         const finishVoice = () => {
+          if (voiceSessionId !== mySession) return;
+          clearTimeout(greetingTimeoutId);
+          greetingTimeoutId = null;
           isSpeakingVoice = false;
           setSpeakingVisual(false);
           if (speakLabelEl) speakLabelEl.textContent = "Hear Greeting";
         };
 
+        beginVisuals();
+        utterance.onstart = beginVisuals;
         utterance.onend = finishVoice;
         utterance.onerror = finishVoice;
+        greetingTimeoutId = setTimeout(finishVoice, 7500);
         window.speechSynthesis.speak(utterance);
       } catch {
-        // Ignore speech synthesis errors on restricted platforms
+        stopGreetingAudio();
       }
     });
   }
