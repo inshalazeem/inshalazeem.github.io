@@ -565,7 +565,8 @@
   function renderProfile() {
     const p = data.profile;
     document.title = `${p.name} — ${p.role}`;
-    $("#nav-initials").textContent = p.initials;
+    const navInitials = $("#nav-initials");
+    if (navInitials) navInitials.textContent = p.initials;
     $("#nav-name").textContent = p.name;
     $("#hero-availability").textContent = p.availability;
     $("#hero-role").textContent = p.role;
