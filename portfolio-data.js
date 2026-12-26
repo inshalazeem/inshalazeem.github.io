@@ -432,9 +432,24 @@ window.PORTFOLIO_DATA = {
   ],
 
   certifications: [
-    { title: "Professional Data Science", issuer: "360DigiTMG", category: "Data Science" },
-    { title: "Python", issuer: "360DigiTMG", category: "Programming & DS" },
-    { title: "MySQL", issuer: "360DigiTMG", category: "Databases" },
+    {
+      title: "Professional Data Science",
+      issuer: "360DigiTMG",
+      category: "Data Science",
+      url: "./DATA%20SCIENCE.pdf",
+    },
+    {
+      title: "Python",
+      issuer: "360DigiTMG",
+      category: "Programming & DS",
+      url: "./PYTHON.pdf",
+    },
+    {
+      title: "MySQL",
+      issuer: "360DigiTMG",
+      category: "Databases",
+      url: "./SQL.pdf",
+    },
     { title: "Power BI", issuer: "360DigiTMG", category: "Business Intelligence" },
     { title: "Digital Marketing", issuer: "Newtons Learning", category: "Analytics & Growth" },
     { title: "Personality Development", issuer: "Mewar Institute of Management", category: "Communication" },

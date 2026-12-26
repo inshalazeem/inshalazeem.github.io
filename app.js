@@ -1433,22 +1433,42 @@
 
   function renderCredentials() {
     $("#certifications-grid").innerHTML = data.certifications
-      .map(
-        (cert, idx) => `
-      <article data-reveal="scale" style="--reveal-delay: ${idx * 65}ms" class="surface-card surface-card-interactive spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3">
-        <div class="flex items-center justify-between gap-2">
-          <span class="badge-accent px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-semibold">${escapeHtml(cert.category)}</span>
-          <svg class="size-4 text-emerald-accent shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="8" r="6"></circle>
-            <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
-          </svg>
+      .map((cert, idx) => {
+        const hasUrl = Boolean(cert.url);
+        const tag = hasUrl ? "a" : "article";
+        const linkAttrs = hasUrl
+          ? `href="${escapeHtml(cert.url)}" target="_blank" rel="noopener noreferrer" aria-label="View ${escapeHtml(cert.title)} certificate PDF"`
+          : "";
+        const cardClasses = hasUrl
+          ? "surface-card surface-card-interactive spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-lime-500"
+          : "surface-card spotlight-card rounded-2xl p-5 flex flex-col justify-between gap-3";
+        const footerLink = hasUrl
+          ? `<div class="pt-2 border-t olive-rule flex items-center justify-between text-[11px] font-mono-num text-accent font-semibold">
+               <span>View Certificate PDF</span>
+               <svg class="size-3.5 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                 <path d="M7 17 17 7M7 7h10v10"></path>
+               </svg>
+             </div>`
+          : "";
+
+        return `
+      <${tag} ${linkAttrs} data-reveal="scale" style="--reveal-delay: ${idx * 65}ms" class="${cardClasses}">
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <span class="badge-accent px-2.5 py-0.5 rounded-full text-[11px] font-mono-num font-semibold">${escapeHtml(cert.category)}</span>
+            <svg class="size-4 text-emerald-accent shrink-0" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="8" r="6"></circle>
+              <path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"></path>
+            </svg>
+          </div>
+          <div>
+            <h3 class="font-display text-base font-bold text-ink ${hasUrl ? "group-hover:text-accent transition-colors" : ""}">${escapeHtml(cert.title)}</h3>
+            <p class="text-xs font-mono-num text-muted-ink mt-0.5">Issued by ${escapeHtml(cert.issuer)}</p>
+          </div>
         </div>
-        <div>
-          <h3 class="font-display text-base font-bold text-ink">${escapeHtml(cert.title)}</h3>
-          <p class="text-xs font-mono-num text-muted-ink mt-0.5">Issued by ${escapeHtml(cert.issuer)}</p>
-        </div>
-      </article>`
-      )
+        ${footerLink}
+      </${tag}>`;
+      })
       .join("");
 
     $("#languages-list").innerHTML = data.languages
