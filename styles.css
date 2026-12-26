@@ -58,7 +58,8 @@ html.dark {
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5.75rem;
+  overflow-x: clip;
 }
 
 body {
@@ -67,9 +68,14 @@ body {
   font-family: "IBM Plex Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.625;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   touch-action: manipulation;
   transition: background-color 240ms ease, color 240ms ease;
+}
+
+a,
+button {
+  -webkit-tap-highlight-color: transparent;
 }
 
 body ::selection {
@@ -325,6 +331,8 @@ html.dark .section-divider {
 
 /* Mobile Bottom Quick-Jump Thumb Bar */
 .mobile-dock {
+  left: max(0.75rem, env(safe-area-inset-left));
+  right: max(0.75rem, env(safe-area-inset-right));
   background-color: rgba(10, 12, 8, 0.94);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
@@ -351,9 +359,15 @@ html.dark .section-divider {
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.30), 0 4px 12px rgba(0, 0, 0, 0.32);
 }
 
-/* Safe area bottom sheet padding for modal on phones */
+/* Safe area bottom sheet padding & scroll containment for mobile/tablet sheets */
 .modal-sheet-safe {
   padding-bottom: max(1.5rem, env(safe-area-inset-bottom));
+  overscroll-behavior-y: contain;
+}
+
+#mobile-menu,
+#cert-modal-panel {
+  overscroll-behavior-y: contain;
 }
 
 /* ==========================================================================
@@ -505,6 +519,7 @@ input[type="range"].ds-slider::-moz-range-thumb {
 .nav-link {
   position: relative;
   overflow: hidden;
+  white-space: nowrap;
   color: var(--text-muted);
   border: 1px solid transparent;
   transition: color 180ms ease, background 220ms ease, border-color 220ms ease, box-shadow 220ms ease, transform 150ms ease;
@@ -689,9 +704,9 @@ input[type="range"].ds-slider::-moz-range-thumb {
    ========================================================================== */
 .phone-device-shell {
   position: relative;
-  width: min(100%, 396px);
-  padding: 11px;
-  border-radius: 46px;
+  width: min(100%, 348px);
+  padding: 8px;
+  border-radius: 36px;
   background: linear-gradient(145deg, #2b3224 0%, #141810 45%, #23291d 100%);
   border: 1.5px solid rgba(190, 242, 100, 0.25);
   box-shadow:
@@ -714,7 +729,7 @@ input[type="range"].ds-slider::-moz-range-thumb {
   display: flex;
   flex-direction: column;
   width: 100%;
-  border-radius: 36px;
+  border-radius: 28px;
   overflow: hidden;
   background-color: #090d16;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -770,9 +785,53 @@ input[type="range"].ds-slider::-moz-range-thumb {
 .phone-app-iframe {
   display: block;
   width: 100%;
-  height: 640px;
+  height: min(500px, 64dvh);
   border: 0;
   background: #f8fafc;
+}
+
+@media (max-width: 419px) {
+  .phone-side-btn {
+    display: none;
+  }
+}
+
+@media (min-width: 640px) {
+  .phone-device-shell {
+    width: min(100%, 384px);
+    padding: 10px;
+    border-radius: 42px;
+  }
+  .phone-screen-bezel {
+    border-radius: 33px;
+  }
+  .phone-app-iframe {
+    height: min(580px, 70dvh);
+  }
+}
+
+@media (min-width: 1024px) {
+  .phone-device-shell {
+    width: min(100%, 396px);
+    padding: 11px;
+    border-radius: 46px;
+  }
+  .phone-screen-bezel {
+    border-radius: 36px;
+  }
+  .phone-app-iframe {
+    height: 640px;
+  }
+}
+
+.arcade-touch-controls {
+  display: flex;
+}
+
+@media (min-width: 1024px) and (hover: hover) and (pointer: fine) {
+  .arcade-touch-controls {
+    display: none;
+  }
 }
 
 .phone-home-bar {
